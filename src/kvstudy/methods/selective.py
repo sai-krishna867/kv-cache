@@ -55,6 +55,33 @@ class SelectiveMethod:
         self.cfg = method_cfg
         self.window = protocol.protected_window
 
+    def _resolve(self, n, arch):
+        """Largest integer high-token quota under the declared context-byte budget.
+
+        All affine metadata and high-token indices count. Token rounding leaves
+        a reported slack; infeasible budgets are errors, never default fractions.
+        """
+        cfg = self.cfg
+        target = getattr(cfg, "target_effective_bits", None)
+        if target is None:
+            self.last_metadata = {"high_fraction_configured": cfg.high_fraction}
+            return cfg
+        import math
+        elements = n * arch.num_layers * arch.num_kv_heads * arch.head_dim * 2
+        budget = math.floor(target * elements / 8)
+        base = context_bytes(arch, n, 0, cfg.high_bits, cfg.low_bits, cfg.group_size)
+        increment = context_bytes(arch, n, 1, cfg.high_bits, cfg.low_bits, cfg.group_size) - base
+        k = min(n, (budget - base) // increment)
+        minimum = min(n, cfg.sink_tokens) if cfg.selector == "sinks_recency" else 0
+        if k < minimum:
+            raise ValueError(f"{cfg.id}: target {target} bits cannot fit low storage and required sinks")
+        from types import SimpleNamespace
+        fields = cfg.model_dump() if hasattr(cfg, "model_dump") else vars(cfg)
+        resolved = SimpleNamespace(**{**fields, "high_fraction": k / n})
+        self.last_metadata = {"target_effective_bits": target, "target_context_bytes": budget,
+                              "budget_slack_bytes": budget - base - k * increment}
+        return resolved
+
     def apply(self, cache: list[Any], arch: Arch):
         from kvstudy.methods.base import MethodReport
 
@@ -63,6 +90,7 @@ class SelectiveMethod:
         view = CacheView(
             keys=[c.keys[..., : c.offset, :] for c in cache], values=[c.values[..., : c.offset, :] for c in cache]
         )
+        cfg = self._resolve(view.n_tokens, arch)
         masks = select_tokens(view, cfg)
         n_high = int(masks[0][0].sum())
         layer_bytes = context_bytes(arch, n, n_high, cfg.high_bits, cfg.low_bits, cfg.group_size) // arch.num_layers
@@ -114,6 +142,7 @@ class SelectiveMethod:
         view = CacheView(
             keys=[c.keys[..., : c.offset, :] for c in cache], values=[c.values[..., : c.offset, :] for c in cache]
         )
+        cfg = self._resolve(view.n_tokens, arch)
         masks = select_tokens(view, cfg)
         n = view.n_tokens
         dtype = mx.uint16 if index_bytes(n) == 2 else mx.uint32
@@ -130,4 +159,10 @@ class SelectiveMethod:
                 PackedCache(segs, 1, cfg.group_size, self.window.tokens, self.window.precision_bits, n, index=index)
             )
         mx.eval([c.state for c in packed])
+        actual = sum(c.nbytes() for c in packed)
+        expected = context_bytes(arch, n, n_high, cfg.high_bits, cfg.low_bits, cfg.group_size)
+        if actual != expected:
+            raise AssertionError(f"packed bytes {actual} != declared layout {expected}")
+        self.last_metadata.update(high_fraction_realized=n_high / n, n_high_tokens_per_head=n_high,
+                                  effective_bits_context=actual * 8 / (n * arch.num_layers * arch.num_kv_heads * arch.head_dim * 2))
         return packed

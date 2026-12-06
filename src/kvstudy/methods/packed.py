@@ -25,13 +25,13 @@ from typing import Any
 
 import mlx.core as mx
 
-Quantized = tuple[mx.array, mx.array, mx.array]
+Quantized = tuple[mx.array, ...]  # BF16: one array; quantized: payload, scale, bias
 
 
 @dataclass
 class Segment:
-    key_bits: int
-    value_bits: int
+    key_bits: int | str
+    value_bits: int | str
     keys: Quantized | None = None
     values: Quantized | None = None
     n_context: int = 0  # leading tokens from the conversion point: visible to every query
@@ -57,12 +57,14 @@ class PackedSegments(list):
     """What PackedCache.update_and_fetch returns: the segments attention must read."""
 
 
-def quantize(x: mx.array, bits: int, group_size: int) -> Quantized:
+def quantize(x: mx.array, bits: int | str, group_size: int) -> Quantized:
+    if bits == "bf16":
+        return (mx.contiguous(x.astype(mx.bfloat16)),)
     return tuple(mx.quantize(x, group_size=group_size, bits=bits))
 
 
-def dequantize(q: Quantized, bits: int, group_size: int) -> mx.array:
-    return mx.dequantize(*q, group_size=group_size, bits=bits)
+def dequantize(q: Quantized, bits: int | str, group_size: int) -> mx.array:
+    return q[0] if bits == "bf16" else mx.dequantize(*q, group_size=group_size, bits=bits)
 
 
 class PackedCache:
@@ -74,11 +76,14 @@ class PackedCache:
         low_segment: int,
         group_size: int,
         window_tokens: int,
-        window_bits: int,
+        window_bits: int | str,
         offset: int,
         index: mx.array | None = None,
     ) -> None:
-        self.segments = segments + [Segment(window_bits, window_bits)]
+        self.segments = segments + [Segment(
+            "bf16" if segments[low_segment].key_bits == "bf16" else window_bits,
+            "bf16" if segments[low_segment].value_bits == "bf16" else window_bits,
+        )]
         self.low = low_segment
         self.group_size = group_size
         self.bits = window_bits  # only its presence matters: it routes mlx-lm to quantized attention
@@ -123,6 +128,35 @@ class PackedCache:
         return self.window.length
 
 
+def storage_matmul(x, buffers, transpose, group_size, bits):
+    if bits == "bf16":
+        y = buffers[0]
+        return x @ (mx.swapaxes(y, -1, -2) if transpose else y)
+    return mx.quantized_matmul(x, *buffers, transpose=transpose, group_size=group_size, bits=bits)
+
+
+def verify_storage(cache):
+    """Validate physical formats without keeping references to the original BF16 cache."""
+    layouts = []
+    for c in cache:
+        if not isinstance(c, PackedCache):
+            layouts.append({"kind": "bf16"})
+            continue
+        parts = []
+        for seg in c.segments:
+            if not seg.length:
+                continue
+            for bits, arrays in ((seg.key_bits, seg.keys), (seg.value_bits, seg.values)):
+                if bits == "bf16":
+                    assert len(arrays) == 1 and arrays[0].dtype == mx.bfloat16
+                else:
+                    assert len(arrays) == 3 and arrays[0].dtype == mx.uint32
+                    assert arrays[1].dtype == arrays[2].dtype == mx.bfloat16
+            parts.append({"tokens": seg.length, "key_bits": seg.key_bits, "value_bits": seg.value_bits})
+        layouts.append({"kind": "packed_segments", "segments": parts, "bytes": c.nbytes()})
+    return layouts
+
+
 def segmented_attention(queries: mx.array, segments: PackedSegments, scale: float, group_size: int) -> mx.array:
     B, n_q_heads, L, D = queries.shape
     n_kv_heads = segments[0].keys[0].shape[-3]
@@ -135,7 +169,7 @@ def segmented_attention(queries: mx.array, segments: PackedSegments, scale: floa
     q_pos = mx.array(segments_query_positions(segments, L))
     scores = []
     for s in segments:
-        sc = mx.quantized_matmul(q, *expand(s.keys), transpose=True, group_size=group_size, bits=s.key_bits)
+        sc = storage_matmul(q, expand(s.keys), True, group_size, s.key_bits)
         if s.positions and L > 1:
             k_pos = mx.array([-1] * s.n_context + s.positions)  # context tokens precede every query
             sc = mx.where(k_pos[None, :] <= q_pos[:, None], sc, mx.finfo(sc.dtype).min)
@@ -145,7 +179,7 @@ def segmented_attention(queries: mx.array, segments: PackedSegments, scale: floa
     out, start = 0, 0
     for s in segments:
         p = probs[..., start : start + s.length]
-        out = out + mx.quantized_matmul(p, *expand(s.values), transpose=False, group_size=group_size, bits=s.value_bits)
+        out = out + storage_matmul(p, expand(s.values), False, group_size, s.value_bits)
         start += s.length
     if rep > 1:
         out = mx.reshape(out, (B, n_q_heads, L, D))

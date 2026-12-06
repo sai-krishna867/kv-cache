@@ -31,7 +31,9 @@ from kvstudy.methods.identity import IdentityMethod  # noqa: E402
 from kvstudy.methods.selective import SelectiveMethod  # noqa: E402
 from kvstudy.methods.uniform import UniformMethod  # noqa: E402
 
-METHODS: dict[str, type] = {"identity": IdentityMethod, "uniform": UniformMethod, "selective": SelectiveMethod}
+from kvstudy.methods.layerwise import LayerwiseMethod
+
+METHODS: dict[str, type] = {"identity": IdentityMethod, "uniform": UniformMethod, "selective": SelectiveMethod, "layerwise": LayerwiseMethod}
 
 
 def build_method(method_cfg: Any, protocol: Any) -> CacheMethod:

@@ -58,7 +58,8 @@ def select_sinks_recency(view: CacheView, cfg: Any) -> list[np.ndarray]:
     sinks = min(cfg.sink_tokens, k)
     row = np.zeros(n, dtype=bool)
     row[:sinks] = True
-    row[n - (k - sinks) :] = True
+    if k > sinks:
+        row[n - (k - sinks) :] = True
     return [np.broadcast_to(row, (view.n_heads, n)).copy() for _ in view.keys]
 
 

@@ -189,12 +189,23 @@ def _prepare(cfg: ExperimentConfig) -> tuple[list[tuple[Any, Any, list[Example]]
     return plan, datasets, evaluators, methods
 
 
+def _validate_architecture(cfg, arch):
+    for method in cfg.methods:
+        if method.kind == "identity":
+            continue
+        if arch.head_dim % method.group_size:
+            raise ValueError(f"{method.id}: group size does not divide head dimension")
+        if method.kind == "layerwise" and len(method.layers) != arch.num_layers:
+            raise ValueError(f"{method.id}: expected exactly {arch.num_layers} layer assignments")
+
+
 def run(cfg: ExperimentConfig) -> Path:
     from kvstudy.backends import mlx as backend
 
     _seed_everything(cfg.execution.seed)
     plan, datasets, evaluators, methods = _prepare(cfg)
     loaded = backend.load_model(cfg.model)
+    _validate_architecture(cfg, loaded.arch)
 
     run_id, run_dir, started = create_run_dir(cfg)
     with open(run_dir / "resolved_config.yaml", "w", encoding="utf-8") as f:
@@ -212,7 +223,11 @@ def run(cfg: ExperimentConfig) -> Path:
 
 def _dispatch(cfg: ExperimentConfig, run_dir: Path, run_id: str, loaded: Any, todo: list) -> None:
     if cfg.execution.mode == "systems_real":
-        _execute_systems(cfg, run_dir, run_id, loaded, todo)
+        if cfg.execution.systems.workload == "quality":
+            from kvstudy.real_quality import execute_quality
+            execute_quality(cfg, run_dir, run_id, loaded, todo)
+        else:
+            _execute_systems(cfg, run_dir, run_id, loaded, todo)
     else:
         _execute(cfg, run_dir, run_id, loaded, todo)
 
@@ -251,6 +266,7 @@ def resume(run_dir: Path, retry_failed: bool = False) -> Path:
     _seed_everything(cfg.execution.seed)
     plan, datasets, evaluators, methods = _prepare(cfg)
     loaded = backend.load_model(cfg.model)
+    _validate_architecture(cfg, loaded.arch)
 
     current = build_manifest(
         cfg, run_id, datetime.now(timezone.utc), loaded, datasets, evaluators, backend.SYSTEM_PROMPT

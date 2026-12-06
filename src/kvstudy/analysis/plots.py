@@ -62,7 +62,9 @@ def quality_memory(run_dir: Path) -> list[Path]:
             plt.close(fig)
             continue
         ax.axhline(0, color="grey", lw=0.8)
-        ax.set_xlabel("effective bits per cached element (estimated, context)")
+        measured = all(c.get("cache_bytes_labels") == ["measured_cache_buffers"]
+                       for cells in comparison["methods"].values() for c in cells if c["benchmark"] == b and c["n_ok"])
+        ax.set_xlabel(f"effective bits per cached element ({'measured buffers' if measured else 'estimated'}, context)")
         direction = "higher is better" if metric["higher_is_better"] else "lower is better"
         ax.set_ylabel(f"{metric['metric']}\nmethod - {paired['reference']} ({direction})")
         ax.set_title(f"{b}: paired difference vs {paired['reference']}, 95% {paired['bootstrap']['unit']} bootstrap CI")

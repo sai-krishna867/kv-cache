@@ -165,7 +165,7 @@ def generate(model: Any, tokenizer: Any, question_ids: list[int], cache: list[An
     return tokenizer.decode(out), len(out)
 
 
-def score_continuation(model: Any, cache: list[Any], continuation_ids: list[int], step: int = 256) -> tuple[float, int]:
+def score_continuation(model: Any, cache: list[Any], continuation_ids: list[int], step: int = 256, observe=None) -> tuple[float, int]:
     """Teacher-force continuation_ids through cache and return (summed NLL in nats, tokens scored).
 
     Feeds ids[:-1] and scores ids[1:]: each scored token is predicted from a position
@@ -180,6 +180,8 @@ def score_continuation(model: Any, cache: list[Any], continuation_ids: list[int]
         targets = ids[start + 1 : stop + 1]
         nll = mx.logsumexp(logits, axis=-1) - mx.take_along_axis(logits, targets[:, None], axis=-1)[:, 0]
         total += float(nll.sum())
+        if observe:
+            observe(f"continuation_processed_{stop}", stop)
     return total, len(continuation_ids) - 1
 
 
@@ -205,3 +207,38 @@ def generate_fixed(model: Any, question_ids: list[int], cache: list[Any], n_toke
         token = model(token.reshape(1, 1), cache=cache)[:, -1].argmax(axis=-1)
         out.append(int(token.item()))
     return out, question_s, time.perf_counter() - t0
+
+
+def generate_scored(model, tokenizer, question_ids, cache, max_new_tokens, observe=None, checkpoints=()):
+    """Greedy EOS-aware quality decode, with explicit cache-token checkpoints.
+
+    Question chunks match generate_step's convention: prefill all but its final
+    token before the first decode call. The last emitted token is not yet cached.
+    Timing includes checkpoint overhead and is not a repeated systems benchmark.
+    """
+    import time
+    t0 = time.perf_counter()
+    remaining = mx.array(question_ids)
+    while remaining.size > 1:
+        n = min(PREFILL_STEP_SIZE, remaining.size - 1)
+        model(remaining[:n][None], cache=cache)
+        mx.eval([c.state for c in cache])
+        remaining = remaining[n:]
+    logits = model(remaining[None], cache=cache)
+    token = int(logits[:, -1].argmax(axis=-1).item())
+    del logits, remaining
+    question_s = time.perf_counter() - t0
+    if observe:
+        observe("after_question", 0)
+    t0 = time.perf_counter()
+    eos, out = set(tokenizer.eos_token_ids), []
+    for i in range(max_new_tokens):
+        if token in eos:
+            break
+        out.append(token)
+        if i + 1 == max_new_tokens:
+            break
+        token = int(model(mx.array([[token]]), cache=cache)[:, -1].argmax(axis=-1).item())
+        if observe and len(out) in checkpoints:
+            observe(f"answer_processed_{len(out)}", len(out))
+    return tokenizer.decode(out), len(out), question_s, time.perf_counter() - t0

@@ -70,7 +70,7 @@ The branch is left untouched and stays BF16 throughout. The protected window doe
 Uniform conversion works as follows (`methods/uniform.py`):
 - At the conversion point, every context token's K and V are replaced by `dequantize(quantize(x))`. The bit widths `key_bits` and `value_bits` are set independently.
 - This uses MLX affine quantization (`mx.quantize`), with groups of `group_size` along the head dimension, i.e. per token.
-- Because this is the same rounding MLX's real quantized storage uses, quality in simulation equals quality in the format.
+- This uses MLX quantization rounding, but packed attention and dequantized BF16 attention can differ numerically; full-model quality equivalence must be measured.
 - The branch holds dequantized BF16 values, so the resident memory and speed of the simulation say nothing about a quantized system.
 
 Only `axis: per_token` is implemented. Per-channel (KIVI-style) key groups come later.
@@ -238,3 +238,7 @@ One quality–memory figure per benchmark (paired difference vs BF16 with its 95
 - LongBench datasets outside the English QA family; RULER `cwe` and `fwe` (see RULER above).
 - Timing of continuation scoring in `systems_real`.
 - A protocol that quantizes during prefill (it would carry a different `protocol_id`).
+
+## Scored real-cache workload
+
+The legacy systems procedure above describes the `timing` workload. For the new `quality` workload, BF16 sides, layer-wise assignments, matched budgets, and memory checkpoints, see [Scored packed-cache evaluation](real_quality.md).

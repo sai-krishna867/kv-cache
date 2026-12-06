@@ -1,6 +1,6 @@
 """Uniform per-token affine quantization, simulated by quantize-then-dequantize.
 
-The cache keeps dequantized BF16 values, so quality is exact for the format while
+The cache keeps dequantized BF16 values, so quality approximates the packed computation while
 memory is an analytic estimate. Groups run along the head dimension (per token),
 using mx.quantize so the rounding matches MLX's real quantized storage.
 """
@@ -19,19 +19,22 @@ SCALE_BIAS_BYTES = 4  # one bf16 scale + one bf16 bias per group
 VERIFY_SAMPLE_TOKENS = 64
 
 
-def fake_quantize(x: mx.array, bits: int, group_size: int) -> mx.array:
+def fake_quantize(x: mx.array, bits: int | str, group_size: int) -> mx.array:
+    if bits == "bf16":
+        return x
     wq, scales, biases = mx.quantize(x, group_size=group_size, bits=bits)
     return mx.dequantize(wq, scales, biases, group_size=group_size, bits=bits)
 
 
-def bytes_per_token(arch: Arch, key_bits: int, value_bits: int, group_size: int) -> int:
+def bytes_per_token(arch: Arch, key_bits: int | str, value_bits: int | str, group_size: int) -> int:
     """Packed K and V payload plus per-group scales and biases, over all layers and KV heads."""
     groups = arch.head_dim // group_size
-    per_head = arch.head_dim * (key_bits + value_bits) // 8 + 2 * groups * SCALE_BIAS_BYTES
+    per_head = sum(arch.head_dim * 2 if b == "bf16" else arch.head_dim * b // 8 + groups * SCALE_BIAS_BYTES
+                   for b in (key_bits, value_bits))
     return per_head * arch.num_kv_heads * arch.num_layers
 
 
-def verify_fake_quantized(original: mx.array, converted: mx.array, bits: int, group_size: int) -> None:
+def verify_fake_quantized(original: mx.array, converted: mx.array, bits: int | str, group_size: int) -> None:
     """Check a sample of converted values against the format they claim to hold.
 
     Conversion must have changed values, the error must stay within two nominal
@@ -39,6 +42,9 @@ def verify_fake_quantized(original: mx.array, converted: mx.array, bits: int, gr
     output rounding adds error at 8 bits), and when a group is larger than the
     number of levels it must take at most 2**bits distinct values.
     """
+    if bits == "bf16":
+        assert bool(mx.all(original == converted).item())
+        return
     n = original.shape[2]
     idx = mx.array(np.linspace(0, n - 1, num=min(n, VERIFY_SAMPLE_TOKENS)).astype(np.int32))
     x = np.array(original[:, :, idx, :].astype(mx.float32)).reshape(-1, group_size)
@@ -71,11 +77,11 @@ class ProtectedWindowCache(KVCache):
         self,
         keys: mx.array,
         values: mx.array,
-        key_bits: int,
-        value_bits: int,
+        key_bits: int | str,
+        value_bits: int | str,
         group_size: int,
         window_tokens: int,
-        window_bits: int,
+        window_bits: int | str,
     ) -> None:
         super().__init__()
         self.keys, self.values, self.offset = keys, values, keys.shape[2]
@@ -85,7 +91,10 @@ class ProtectedWindowCache(KVCache):
 
     def update_and_fetch(self, keys, values):
         g = self.group_size_
-        super().update_and_fetch(fake_quantize(keys, self.window_bits, g), fake_quantize(values, self.window_bits, g))
+        super().update_and_fetch(
+            fake_quantize(keys, "bf16" if self.key_bits == "bf16" else self.window_bits, g),
+            fake_quantize(values, "bf16" if self.value_bits == "bf16" else self.window_bits, g),
+        )
         overflow = self.offset - self.window_start - self.window_tokens
         if overflow > 0:
             a, b = self.window_start, self.window_start + overflow
@@ -128,7 +137,9 @@ class UniformMethod:
             raise AssertionError("layers disagree on cache layout")
         g = self.cfg.group_size
         low = bytes_per_token(arch, self.cfg.key_bits, self.cfg.value_bits, g)
-        win = bytes_per_token(arch, self.window.precision_bits, self.window.precision_bits, g)
+        win = bytes_per_token(arch,
+                              "bf16" if self.cfg.key_bits == "bf16" else self.window.precision_bits,
+                              "bf16" if self.cfg.value_bits == "bf16" else self.window.precision_bits, g)
         return c.window_start * low + c.n_window * win
 
     def convert_real(self, cache: list[Any], arch: Arch) -> list[Any]:

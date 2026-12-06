@@ -198,3 +198,7 @@ uv run pytest -m integration                     # real Qwen tokenizer boundary;
 This project is licensed under Apache-2.0 (`LICENSE`).
 
 `src/kvstudy/benchmarks/_vendor/ruler_eval.py` contains scoring code copied verbatim from [NVIDIA/RULER](https://github.com/NVIDIA/RULER) (Apache-2.0, Copyright 2024 NVIDIA CORPORATION) at the commit pinned above. `src/kvstudy/benchmarks/_vendor/longbench_eval.py` contains scoring code copied verbatim from [THUDM/LongBench](https://github.com/THUDM/LongBench) (MIT, Copyright 2023 THU-KEG & Zhipu AI; license text in the file) at commit `2e00731f8d0bff23dc4325161044d0ed8af94c1e`. Bundled synthetic examples were produced with that generator; see [dataset provenance](docs/datasets.md). The project license does not replace the terms of third-party datasets. Essay-containing RULER manifests, LongBench documents, PG-19 books, and model weights are not bundled.
+
+### Scored real-cache extension
+
+See [the real quality protocol](docs/real_quality.md) for scored packed-cache runs, keys-only/values-only and layer-wise precision, sink-count and BF16/4 experiments, matched storage budgets, memory checkpoints, and development plan generation. Existing `systems_real.yaml` remains a fixed-length timing workload. No new full benchmark results are claimed.

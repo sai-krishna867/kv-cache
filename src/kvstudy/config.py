@@ -19,6 +19,7 @@ SAFE_ID = r"^[A-Za-z0-9][A-Za-z0-9_.-]*$"
 
 # Bit widths and group sizes supported by mx.quantize (affine mode).
 QuantBits = Literal[2, 3, 4, 5, 6, 8]
+CachePrecision = QuantBits | Literal["bf16"]
 GroupSize = Literal[32, 64, 128]
 
 
@@ -34,12 +35,27 @@ class ModelConfig(Strict):
 
 
 class SystemsConfig(Strict):
-    """systems_real measurement settings: every (example, method) is run warmup_runs
-    + repeats times from a fresh prefill, decoding exactly decode_tokens tokens."""
+    """Timing repeats fixed-length decoding; quality scores one normal benchmark pass."""
+
+    workload: Literal["timing", "quality"] = "timing"
+    checkpoints: list[int] = Field(default_factory=lambda: [1, 16, 32, 64])
+
+    @field_validator("checkpoints")
+    @classmethod
+    def _checkpoints(cls, v):
+        if any(n <= 0 for n in v) or v != sorted(set(v)):
+            raise ValueError("checkpoints must be sorted unique positive processed-token counts")
+        return v
 
     warmup_runs: int = Field(ge=0)
     repeats: int = Field(ge=1)
-    decode_tokens: int = Field(gt=0)
+    decode_tokens: int = Field(gt=0)  # timing workload only
+
+    @model_validator(mode="after")
+    def _quality_single_pass(self):
+        if self.workload == "quality" and (self.warmup_runs != 0 or self.repeats != 1):
+            raise ValueError("quality workload requires warmup_runs=0 and repeats=1; use timing for repeated measurements")
+        return self
 
 
 class ExecutionConfig(Strict):
@@ -126,8 +142,8 @@ class IdentityMethodConfig(Strict):
 class UniformMethodConfig(Strict):
     id: str = Field(pattern=SAFE_ID)
     kind: Literal["uniform"]
-    key_bits: QuantBits
-    value_bits: QuantBits
+    key_bits: CachePrecision
+    value_bits: CachePrecision
     group_size: GroupSize
     axis: str
 
@@ -154,9 +170,10 @@ class SelectiveMethodConfig(Strict):
     id: str = Field(pattern=SAFE_ID)
     kind: Literal["selective"]
     selector: Literal[SELECTORS]
-    high_bits: QuantBits
+    high_bits: CachePrecision
     low_bits: QuantBits
-    high_fraction: float = Field(gt=0, lt=1)
+    high_fraction: float | None = Field(default=None, gt=0, lt=1)
+    target_effective_bits: float | None = Field(default=None, gt=0, lt=16)
     group_size: GroupSize
     axis: str
     seed: int | None = None
@@ -166,7 +183,9 @@ class SelectiveMethodConfig(Strict):
 
     @model_validator(mode="after")
     def _selector_fields(self) -> SelectiveMethodConfig:
-        if self.high_bits <= self.low_bits:
+        if (self.high_fraction is None) == (self.target_effective_bits is None):
+            raise ValueError("set exactly one of high_fraction or target_effective_bits")
+        if precision_bits(self.high_bits) <= self.low_bits:
             raise ValueError(f"method {self.id}: high_bits must exceed low_bits")
         needs = {"random": "seed", "sinks_recency": "sink_tokens"}.get(self.selector)
         for name in ("seed", "sink_tokens"):
@@ -178,15 +197,38 @@ class SelectiveMethodConfig(Strict):
         return self
 
 
-def max_bits(method: IdentityMethodConfig | UniformMethodConfig | SelectiveMethodConfig) -> int:
-    """Highest precision a compressed method stores context tokens at."""
+def precision_bits(value: CachePrecision) -> int:
+    return 16 if value == "bf16" else value
+
+
+class LayerPrecision(Strict):
+    key_bits: CachePrecision
+    value_bits: CachePrecision
+
+
+class LayerwiseMethodConfig(Strict):
+    id: str = Field(pattern=SAFE_ID)
+    kind: Literal["layerwise"]
+    layers: list[LayerPrecision] = Field(min_length=1)
+    group_size: GroupSize
+    axis: Literal["per_token"]
+
+
+def max_bits(method) -> int:
+    # Uniform/layer BF16 sides stay BF16. Selective BF16 protects context only;
+    # its appended window still demotes to low_bits.
     if method.kind == "selective":
-        return method.high_bits
-    return max(method.key_bits, method.value_bits)
+        values = [method.high_bits, method.low_bits]
+    elif method.kind == "layerwise":
+        values = [v for layer in method.layers for v in (layer.key_bits, layer.value_bits)]
+    else:
+        values = [method.key_bits, method.value_bits]
+    return max((v for v in values if v != "bf16"), default=0)
 
 
 MethodConfig = Annotated[
-    IdentityMethodConfig | UniformMethodConfig | SelectiveMethodConfig, Field(discriminator="kind")
+    IdentityMethodConfig | UniformMethodConfig | SelectiveMethodConfig | LayerwiseMethodConfig,
+    Field(discriminator="kind"),
 ]
 
 
@@ -216,10 +258,13 @@ class ExperimentConfig(Strict):
 
     @model_validator(mode="after")
     def _systems_benchmarks(self) -> ExperimentConfig:
-        if self.execution.mode == "systems_real":
+        if self.execution.mode == "systems_real" and self.execution.systems.workload == "timing":
             continuation = [b.name for b in self.benchmarks if b.name == "pg19"]
             if continuation:
                 raise ValueError("systems_real times generation; continuation benchmarks (pg19) are not supported")
+        if self.execution.mode == "quality_simulated":
+            if any(m.kind == "selective" and m.target_effective_bits is not None for m in self.methods):
+                raise ValueError("matched budgets require systems_real measured storage")
         return self
 
     @model_validator(mode="after")
@@ -296,6 +341,8 @@ def validate_config(cfg: ExperimentConfig) -> list[str]:
         with open(snapshot / "config.json", encoding="utf-8") as f:
             arch = backend.read_arch(json.load(f))
         for m in cfg.methods:
+            if m.kind == "layerwise" and len(m.layers) != arch.num_layers:
+                problems.append(f"method {m.id}: requires exactly {arch.num_layers} layer assignments")
             if m.kind != "identity" and arch.head_dim % m.group_size != 0:
                 problems.append(f"method {m.id}: group_size {m.group_size} does not divide head_dim {arch.head_dim}")
 

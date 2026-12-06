@@ -95,14 +95,27 @@ def _systems_cell(rows: list[dict[str, Any]]) -> dict[str, Any]:
     """systems_real aggregates: medians of per-example median timings, measured memory."""
     from statistics import median
 
+    timings = {key: median(r["timings_s"][key] for r in rows if key in r["timings_s"])
+               for key in ("prefill_context", "convert", "question_prefill", "decode_tokens_per_s", "continuation")
+               if any(key in r["timings_s"] for r in rows)}
+    stages = defaultdict(list)
+    for r in rows:
+        for c in r.get("metadata", {}).get("memory_checkpoints", []):
+            stages[c["stage"]].append(c)
     return {
-        "median_prefill_context_s": median(r["timings_s"]["prefill_context"] for r in rows),
-        "median_convert_s": median(r["timings_s"]["convert"] for r in rows),
-        "median_question_prefill_s": median(r["timings_s"]["question_prefill"] for r in rows),
-        "median_decode_tokens_per_s": median(r["timings_s"]["decode_tokens_per_s"] for r in rows),
+        **{f"median_{k}" + ("" if k == "decode_tokens_per_s" else "_s"): v for k, v in timings.items()},
         "mean_cache_bytes_measured": _mean([r["memory_bytes"]["cache_after_conversion"] for r in rows]),
         "max_mlx_peak_bytes": max(r["memory_bytes"]["mlx_peak"] for r in rows),
+        "mean_cache_saving_fraction": _mean([1 - r["memory_bytes"]["cache_after_conversion"] /
+            r["memory_bytes"]["bf16_cache_before_conversion"] for r in rows]),
+        "workloads": sorted({r.get("metadata", {}).get("workload", "timing") for r in rows}),
+        "memory_checkpoints": {stage: {"n": len(cs),
+            "mean_cache_tokens": _mean([c["cache_tokens"] for c in cs]),
+            "mean_cache_bytes": _mean([c["cache_bytes"] for c in cs]),
+            "mean_mlx_active_bytes": _mean([c["mlx_active_bytes"] for c in cs]),
+            "max_mlx_peak_bytes": max(c["mlx_peak_bytes"] for c in cs)} for stage, cs in stages.items()},
     }
+
 
 
 def bootstrap_means(values: list[float], clusters: list[str], n_resamples: int, seed: int) -> np.ndarray:
@@ -179,6 +192,16 @@ def _paired_cell(pairs: list[tuple[dict[str, Any], dict[str, Any]]], n_unpaired:
         "flip_rate_ci": _ci(flips, sources) if flips else None,
         "mcnemar": mcnemar_exact(pairs),
     }
+    memory = defaultdict(list)
+    for m, r in pairs:
+        ref_stages = {c["stage"]: c for c in r.get("metadata", {}).get("memory_checkpoints", [])}
+        for c in m.get("metadata", {}).get("memory_checkpoints", []):
+            other = ref_stages.get(c["stage"])
+            if other and c["cache_tokens"] == other["cache_tokens"] and other["cache_bytes"]:
+                memory[c["stage"]].append(1 - c["cache_bytes"] / other["cache_bytes"])
+    if memory:
+        stats["memory_at_matched_token_counts"] = {stage: {"n_pairs": len(v), "mean_cache_saving_fraction": _mean(v)}
+                                                    for stage, v in memory.items()}
     if pairs and all(m.get("nll_sum") is not None for m, _ in pairs):
         ppl_m, ppl_r = _perplexity([m for m, _ in pairs]), _perplexity([r for _, r in pairs])
         stats.update(perplexity=ppl_m, perplexity_reference=ppl_r, perplexity_ratio=ppl_m / ppl_r)
@@ -231,7 +254,8 @@ def summarize_run(run_dir: Path) -> dict[str, Any]:
     with open(run_dir / "manifest.json", encoding="utf-8") as f:
         manifest = json.load(f)
     with open(run_dir / "resolved_config.yaml", encoding="utf-8") as f:
-        kinds = {m["id"]: m["kind"] for m in yaml.safe_load(f)["methods"]}
+        method_configs = yaml.safe_load(f)["methods"]
+        kinds = {m["id"]: m["kind"] for m in method_configs}
 
     records, per_method = {}, {}
     for method_id, rel_path in manifest["methods"].items():
@@ -268,9 +292,47 @@ def summarize_run(run_dir: Path) -> dict[str, Any]:
             },
             "methods": {m: paired_vs_reference(records[m], records[ref]) for m in records if m != ref},
         }
+    arch = manifest.get("model", {}).get("arch")
+    if arch:
+        matched = []
+        for mc in method_configs:
+            target = mc.get("target_effective_bits")
+            if target is None:
+                continue
+            for ref in method_configs:
+                if ref["kind"] != "uniform":
+                    continue
+                effective = sum(16 if b == "bf16" else b + 32 / ref["group_size"]
+                                for b in (ref["key_bits"], ref["value_bits"])) / 2
+                if not math.isclose(target, effective):
+                    continue
+                a, b = records[mc["id"]], records[ref["id"]]
+                ref_rows = {r["example_id"]: r for r in latest_attempts(b) if r["status"] == "ok"}
+                gaps, excluded = [], 0
+                for r in latest_attempts(a):
+                    rr = ref_rows.get(r["example_id"])
+                    if r["status"] != "ok" or rr is None or r["n_context_tokens"] != rr["n_context_tokens"]:
+                        excluded += 1
+                        continue
+                    if r["cache_bytes_label"] != "measured_cache_buffers" or rr["cache_bytes_label"] != "measured_cache_buffers":
+                        excluded += 1
+                        continue
+                    gap = rr["memory_bytes"]["cache_after_conversion"] - r["memory_bytes"]["cache_after_conversion"]
+                    if gap < 0:
+                        raise ValueError(f"{mc['id']}: measured context cache exceeds matched comparator {ref['id']}")
+                    gaps.append(gap)
+                matched.append({"method": mc["id"], "against": ref["id"], "target_effective_bits": target,
+                    "budget_scope": "context at conversion only; integer quotas leave slack; later window/demotion storage may differ",
+                    "n_memory_pairs": len(gaps), "n_memory_excluded": excluded,
+                    "mean_budget_slack_bytes": _mean(gaps), "max_budget_slack_bytes": max(gaps, default=None),
+                    **paired_vs_reference(a, b)})
+        if matched:
+            comparison["matched_budget_comparisons"] = matched
     (run_dir / "comparisons").mkdir(exist_ok=True)
     with open(run_dir / "comparisons" / "summary.json", "w", encoding="utf-8") as f:
         json.dump(comparison, f, indent=2)
+    from kvstudy.analysis.report import write_report
+    write_report(run_dir, comparison)
     return comparison
 
 
