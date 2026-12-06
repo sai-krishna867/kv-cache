@@ -33,7 +33,7 @@ benchmarks:
 
   - name: longbench
     split_manifest: data/manifests/longbench_qwen3-4b/longbench_test.jsonl
-    tasks: [2wikimqa, multifieldqa_en, qasper]
+    tasks: [hotpotqa, 2wikimqa, multifieldqa_en, qasper]
     context_lengths: [4096, 8192, 16384]
 
   - name: pg19
@@ -44,6 +44,20 @@ benchmarks:
 methods:
   - id: B0          # bf16, 16 bits
     kind: identity
+
+  - id: U8          # 8.5 bits, uniform reference point
+    kind: uniform
+    key_bits: 8
+    value_bits: 8
+    group_size: 64
+    axis: per_token
+
+  - id: U4          # 4.5 bits, uniform reference point
+    kind: uniform
+    key_bits: 4
+    value_bits: 4
+    group_size: 64
+    axis: per_token
 
   - id: U3          # 3.5 bits
     kind: uniform
