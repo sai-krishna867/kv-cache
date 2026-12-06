@@ -4,7 +4,7 @@
 # family per benchmark.
 schema_version: 1
 name: final
-run_dir: results/final_test/SET_AFTER_RUN
+run_dir: results/final_test/2026-12-05T211917Z_9e61de81
 comparisons:
   - {method: Q82b3, against: U2g32}  # 3.0 bits: residual 8/2 vs uniform 2-bit g32 (dev: RULER +10.9)
   - {method: S82, against: U3}       # 3.5 bits: sinks+recency vs uniform 3-bit (dev: PG-19 better)
