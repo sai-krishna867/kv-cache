@@ -1,0 +1,2612 @@
+{
+  "run_id": "2026-12-07T001135Z_f6f12ee6",
+  "method_id": "S82",
+  "n_superseded_attempts": 0,
+  "cells": [
+    {
+      "benchmark": "longbench",
+      "task": "2wikimqa",
+      "context_length": 4096,
+      "n": 15,
+      "n_ok": 15,
+      "n_failed": 0,
+      "n_oom": 0,
+      "mean_score": 43.338607957803006,
+      "mean_n_input_tokens": 2595.733333333333,
+      "mean_n_context_tokens": 2542.2,
+      "mean_n_generated_tokens": 8.2,
+      "mean_cache_bytes_estimated": 81863462.4,
+      "mean_cache_bytes_estimated_final": 86694182.4,
+      "cache_bytes_labels": [
+        "measured_cache_buffers"
+      ],
+      "mean_effective_bits": 3.4941295011145512,
+      "metric": "LongBench qa_f1_score (0-100)",
+      "perplexity": null,
+      "median_prefill_context_s": 0.930582749992027,
+      "median_convert_s": 0.020530958005110733,
+      "median_question_prefill_s": 0.09598974999971688,
+      "mean_cache_bytes_measured": 81863462.4,
+      "max_mlx_peak_bytes": 9362241824,
+      "mean_cache_saving_fraction": 0.7927313684223627,
+      "workloads": [
+        "quality"
+      ],
+      "memory_checkpoints": {
+        "before_ingestion": {
+          "n": 15,
+          "mean_cache_tokens": 0,
+          "mean_cache_bytes": 0,
+          "mean_mlx_active_bytes": 8044936200,
+          "max_mlx_peak_bytes": 0
+        },
+        "after_ingestion": {
+          "n": 15,
+          "mean_cache_tokens": 2542.2,
+          "mean_cache_bytes": 395103436.8,
+          "mean_mlx_active_bytes": 8440039636.8,
+          "max_mlx_peak_bytes": 9362241824
+        },
+        "after_conversion": {
+          "n": 15,
+          "mean_cache_tokens": 2542.2,
+          "mean_cache_bytes": 81863462.4,
+          "mean_mlx_active_bytes": 8129863180.533334,
+          "max_mlx_peak_bytes": 9362241824
+        },
+        "after_question": {
+          "n": 15,
+          "mean_cache_tokens": 2595.733333333333,
+          "mean_cache_bytes": 86057049.6,
+          "mean_mlx_active_bytes": 8134856703.8,
+          "max_mlx_peak_bytes": 9362241824
+        },
+        "answer_processed_1": {
+          "n": 15,
+          "mean_cache_tokens": 2596.733333333333,
+          "mean_cache_bytes": 86135385.6,
+          "mean_mlx_active_bytes": 8134990556.6,
+          "max_mlx_peak_bytes": 9362241824
+        },
+        "answer_processed_16": {
+          "n": 3,
+          "mean_cache_tokens": 2577.6666666666665,
+          "mean_cache_bytes": 86187072,
+          "mean_mlx_active_bytes": 8134366906.333333,
+          "max_mlx_peak_bytes": 9133204532
+        },
+        "after_generation": {
+          "n": 15,
+          "mean_cache_tokens": 2603.866666666667,
+          "mean_cache_bytes": 86694182.4,
+          "mean_mlx_active_bytes": 8135382138.8,
+          "max_mlx_peak_bytes": 9362241824
+        }
+      }
+    },
+    {
+      "benchmark": "longbench",
+      "task": "2wikimqa",
+      "context_length": 8192,
+      "n": 105,
+      "n_ok": 105,
+      "n_failed": 0,
+      "n_oom": 0,
+      "mean_score": 38.357967429396,
+      "mean_n_input_tokens": 6167.27619047619,
+      "mean_n_context_tokens": 6114.647619047619,
+      "mean_n_generated_tokens": 8.457142857142857,
+      "mean_cache_bytes_estimated": 196908858.5142857,
+      "mean_cache_bytes_estimated_final": 201691084.8,
+      "cache_bytes_labels": [
+        "measured_cache_buffers"
+      ],
+      "mean_effective_bits": 3.4942270839510257,
+      "metric": "LongBench qa_f1_score (0-100)",
+      "perplexity": null,
+      "median_prefill_context_s": 2.667444709004485,
+      "median_convert_s": 0.045356625007116236,
+      "median_question_prefill_s": 0.12730500000179745,
+      "mean_cache_bytes_measured": 196908858.5142857,
+      "max_mlx_peak_bytes": 9978280968,
+      "mean_cache_saving_fraction": 0.7867579404605344,
+      "workloads": [
+        "quality"
+      ],
+      "memory_checkpoints": {
+        "before_ingestion": {
+          "n": 105,
+          "mean_cache_tokens": 0,
+          "mean_cache_bytes": 0,
+          "mean_mlx_active_bytes": 8044936200,
+          "max_mlx_peak_bytes": 0
+        },
+        "after_ingestion": {
+          "n": 105,
+          "mean_cache_tokens": 6114.647619047619,
+          "mean_cache_bytes": 922866717.2571429,
+          "mean_mlx_active_bytes": 8967802917.257143,
+          "max_mlx_peak_bytes": 9898441768
+        },
+        "after_conversion": {
+          "n": 105,
+          "mean_cache_tokens": 6114.647619047619,
+          "mean_cache_bytes": 196908858.5142857,
+          "mean_mlx_active_bytes": 8245704687.923809,
+          "max_mlx_peak_bytes": 9978280968
+        },
+        "after_question": {
+          "n": 105,
+          "mean_cache_tokens": 6167.27619047619,
+          "mean_cache_bytes": 201031570.2857143,
+          "mean_mlx_active_bytes": 8250581389.095238,
+          "max_mlx_peak_bytes": 9978280968
+        },
+        "answer_processed_1": {
+          "n": 105,
+          "mean_cache_tokens": 6168.27619047619,
+          "mean_cache_bytes": 201109906.2857143,
+          "mean_mlx_active_bytes": 8250683800.190476,
+          "max_mlx_peak_bytes": 9978280968
+        },
+        "answer_processed_16": {
+          "n": 16,
+          "mean_cache_tokens": 6532.75,
+          "mean_cache_bytes": 213523344,
+          "mean_mlx_active_bytes": 8263723237.625,
+          "max_mlx_peak_bytes": 9969433608
+        },
+        "after_generation": {
+          "n": 105,
+          "mean_cache_tokens": 6175.695238095238,
+          "mean_cache_bytes": 201691084.8,
+          "mean_mlx_active_bytes": 8251136778.419047,
+          "max_mlx_peak_bytes": 9978280968
+        }
+      }
+    },
+    {
+      "benchmark": "longbench",
+      "task": "2wikimqa",
+      "context_length": 16384,
+      "n": 45,
+      "n_ok": 45,
+      "n_failed": 0,
+      "n_oom": 0,
+      "mean_score": 34.109268898742584,
+      "mean_n_input_tokens": 11600.4,
+      "mean_n_context_tokens": 11547.133333333333,
+      "mean_n_generated_tokens": 7.333333333333333,
+      "mean_cache_bytes_estimated": 371851379.2,
+      "mean_cache_bytes_estimated_final": 376591577.6,
+      "cache_bytes_labels": [
+        "measured_cache_buffers"
+      ],
+      "mean_effective_bits": 3.49424381080709,
+      "metric": "LongBench qa_f1_score (0-100)",
+      "perplexity": null,
+      "median_prefill_context_s": 5.6783118750026915,
+      "median_convert_s": 0.07971433299826458,
+      "median_question_prefill_s": 0.174445917000412,
+      "mean_cache_bytes_measured": 371851379.2,
+      "max_mlx_peak_bytes": 11525372936,
+      "mean_cache_saving_fraction": 0.7843077201559613,
+      "workloads": [
+        "quality"
+      ],
+      "memory_checkpoints": {
+        "before_ingestion": {
+          "n": 45,
+          "mean_cache_tokens": 0,
+          "mean_cache_bytes": 0,
+          "mean_mlx_active_bytes": 8044936200,
+          "max_mlx_peak_bytes": 0
+        },
+        "after_ingestion": {
+          "n": 45,
+          "mean_cache_tokens": 11547.133333333333,
+          "mean_cache_bytes": 1723020083.2,
+          "mean_mlx_active_bytes": 9767956283.2,
+          "max_mlx_peak_bytes": 10950294560
+        },
+        "after_conversion": {
+          "n": 45,
+          "mean_cache_tokens": 11547.133333333333,
+          "mean_cache_bytes": 371851379.2,
+          "mean_mlx_active_bytes": 8420684307.377778,
+          "max_mlx_peak_bytes": 11525372936
+        },
+        "after_question": {
+          "n": 45,
+          "mean_cache_tokens": 11600.4,
+          "mean_cache_bytes": 376024076.8,
+          "mean_mlx_active_bytes": 8425576126.822222,
+          "max_mlx_peak_bytes": 11525372936
+        },
+        "answer_processed_1": {
+          "n": 45,
+          "mean_cache_tokens": 11601.4,
+          "mean_cache_bytes": 376102412.8,
+          "mean_mlx_active_bytes": 8425659069.111111,
+          "max_mlx_peak_bytes": 11525372936
+        },
+        "after_generation": {
+          "n": 45,
+          "mean_cache_tokens": 11607.644444444444,
+          "mean_cache_bytes": 376591577.6,
+          "mean_mlx_active_bytes": 8426100578.8,
+          "max_mlx_peak_bytes": 11525372936
+        },
+        "answer_processed_16": {
+          "n": 5,
+          "mean_cache_tokens": 12757.8,
+          "mean_cache_bytes": 414002534.4,
+          "mean_mlx_active_bytes": 8464308859,
+          "max_mlx_peak_bytes": 11420793864
+        }
+      }
+    },
+    {
+      "benchmark": "longbench",
+      "task": "hotpotqa",
+      "context_length": 4096,
+      "n": 5,
+      "n_ok": 5,
+      "n_failed": 0,
+      "n_oom": 0,
+      "mean_score": 56.42857142857143,
+      "mean_n_input_tokens": 2989.6,
+      "mean_n_context_tokens": 2933,
+      "mean_n_generated_tokens": 4,
+      "mean_cache_bytes_estimated": 94461926.4,
+      "mean_cache_bytes_estimated_final": 99209088,
+      "cache_bytes_labels": [
+        "measured_cache_buffers"
+      ],
+      "mean_effective_bits": 3.494563064318613,
+      "metric": "LongBench qa_f1_score (0-100)",
+      "perplexity": null,
+      "median_prefill_context_s": 1.440064833004726,
+      "median_convert_s": 0.028898832999402657,
+      "median_question_prefill_s": 0.09942374999809545,
+      "mean_cache_bytes_measured": 94461926.4,
+      "max_mlx_peak_bytes": 9218634832,
+      "mean_cache_saving_fraction": 0.7915283154684399,
+      "workloads": [
+        "quality"
+      ],
+      "memory_checkpoints": {
+        "before_ingestion": {
+          "n": 5,
+          "mean_cache_tokens": 0,
+          "mean_cache_bytes": 0,
+          "mean_mlx_active_bytes": 8044936200,
+          "max_mlx_peak_bytes": 0
+        },
+        "after_ingestion": {
+          "n": 5,
+          "mean_cache_tokens": 2933,
+          "mean_cache_bytes": 452984832,
+          "mean_mlx_active_bytes": 8497921032,
+          "max_mlx_peak_bytes": 9218634832
+        },
+        "after_conversion": {
+          "n": 5,
+          "mean_cache_tokens": 2933,
+          "mean_cache_bytes": 94461926.4,
+          "mean_mlx_active_bytes": 8142633698.4,
+          "max_mlx_peak_bytes": 9218634832
+        },
+        "after_question": {
+          "n": 5,
+          "mean_cache_tokens": 2989.6,
+          "mean_cache_bytes": 98895744,
+          "mean_mlx_active_bytes": 8147875667,
+          "max_mlx_peak_bytes": 9218634832
+        },
+        "answer_processed_1": {
+          "n": 5,
+          "mean_cache_tokens": 2990.6,
+          "mean_cache_bytes": 98974080,
+          "mean_mlx_active_bytes": 8148150188.2,
+          "max_mlx_peak_bytes": 9218634832
+        },
+        "after_generation": {
+          "n": 5,
+          "mean_cache_tokens": 2993.6,
+          "mean_cache_bytes": 99209088,
+          "mean_mlx_active_bytes": 8148182941.4,
+          "max_mlx_peak_bytes": 9218634832
+        }
+      }
+    },
+    {
+      "benchmark": "longbench",
+      "task": "hotpotqa",
+      "context_length": 8192,
+      "n": 17,
+      "n_ok": 17,
+      "n_failed": 0,
+      "n_oom": 0,
+      "mean_score": 42.41191213327436,
+      "mean_n_input_tokens": 6203,
+      "mean_n_context_tokens": 6145.64705882353,
+      "mean_n_generated_tokens": 4.411764705882353,
+      "mean_cache_bytes_estimated": 197908111.05882353,
+      "mean_cache_bytes_estimated_final": 202741903.05882353,
+      "cache_bytes_labels": [
+        "measured_cache_buffers"
+      ],
+      "mean_effective_bits": 3.494264415107488,
+      "metric": "LongBench qa_f1_score (0-100)",
+      "perplexity": null,
+      "median_prefill_context_s": 2.95215112499136,
+      "median_convert_s": 0.05078695800330024,
+      "median_question_prefill_s": 0.13793545799853746,
+      "mean_cache_bytes_measured": 197908111.05882353,
+      "max_mlx_peak_bytes": 9975888904,
+      "mean_cache_saving_fraction": 0.785926252685165,
+      "workloads": [
+        "quality"
+      ],
+      "memory_checkpoints": {
+        "before_ingestion": {
+          "n": 17,
+          "mean_cache_tokens": 0,
+          "mean_cache_bytes": 0,
+          "mean_mlx_active_bytes": 8044936200,
+          "max_mlx_peak_bytes": 0
+        },
+        "after_ingestion": {
+          "n": 17,
+          "mean_cache_tokens": 6145.64705882353,
+          "mean_cache_bytes": 923733775.0588236,
+          "mean_mlx_active_bytes": 8968669975.058823,
+          "max_mlx_peak_bytes": 9885776936
+        },
+        "after_conversion": {
+          "n": 17,
+          "mean_cache_tokens": 6145.64705882353,
+          "mean_cache_bytes": 197908111.05882353,
+          "mean_mlx_active_bytes": 8247049193.882353,
+          "max_mlx_peak_bytes": 9975888904
+        },
+        "after_question": {
+          "n": 17,
+          "mean_cache_tokens": 6203,
+          "mean_cache_bytes": 202400911.05882353,
+          "mean_mlx_active_bytes": 8252195599.705882,
+          "max_mlx_peak_bytes": 9975888904
+        },
+        "answer_processed_1": {
+          "n": 17,
+          "mean_cache_tokens": 6204,
+          "mean_cache_bytes": 202479247.05882353,
+          "mean_mlx_active_bytes": 8252231507.6470585,
+          "max_mlx_peak_bytes": 9975888904
+        },
+        "after_generation": {
+          "n": 17,
+          "mean_cache_tokens": 6207.35294117647,
+          "mean_cache_bytes": 202741903.05882353,
+          "mean_mlx_active_bytes": 8252609155.235294,
+          "max_mlx_peak_bytes": 9975888904
+        },
+        "answer_processed_16": {
+          "n": 1,
+          "mean_cache_tokens": 4720,
+          "mean_cache_bytes": 156353472,
+          "mean_mlx_active_bytes": 8205259774,
+          "max_mlx_peak_bytes": 9343248904
+        }
+      }
+    },
+    {
+      "benchmark": "longbench",
+      "task": "hotpotqa",
+      "context_length": 16384,
+      "n": 79,
+      "n_ok": 79,
+      "n_failed": 0,
+      "n_oom": 0,
+      "mean_score": 44.337404466965154,
+      "mean_n_input_tokens": 13323.139240506329,
+      "mean_n_context_tokens": 13267.696202531646,
+      "mean_n_generated_tokens": 6.30379746835443,
+      "mean_cache_bytes_estimated": 427262363.5443038,
+      "mean_cache_bytes_estimated_final": 432097380.4556962,
+      "cache_bytes_labels": [
+        "measured_cache_buffers"
+      ],
+      "mean_effective_bits": 3.494269232197119,
+      "metric": "LongBench qa_f1_score (0-100)",
+      "perplexity": null,
+      "median_prefill_context_s": 8.310207749993424,
+      "median_convert_s": 0.10398808399622794,
+      "median_question_prefill_s": 0.20468245800293516,
+      "mean_cache_bytes_measured": 427262363.5443038,
+      "max_mlx_peak_bytes": 11583273992,
+      "mean_cache_saving_fraction": 0.7835146197592557,
+      "workloads": [
+        "quality"
+      ],
+      "memory_checkpoints": {
+        "before_ingestion": {
+          "n": 79,
+          "mean_cache_tokens": 0,
+          "mean_cache_bytes": 0,
+          "mean_mlx_active_bytes": 8044936200,
+          "max_mlx_peak_bytes": 0
+        },
+        "after_ingestion": {
+          "n": 79,
+          "mean_cache_tokens": 13267.696202531646,
+          "mean_cache_bytes": 1973446578.227848,
+          "mean_mlx_active_bytes": 10018382778.227848,
+          "max_mlx_peak_bytes": 11068472360
+        },
+        "after_conversion": {
+          "n": 79,
+          "mean_cache_tokens": 13267.696202531646,
+          "mean_cache_bytes": 427262363.5443038,
+          "mean_mlx_active_bytes": 8476020601.417722,
+          "max_mlx_peak_bytes": 11583273992
+        },
+        "after_question": {
+          "n": 79,
+          "mean_cache_tokens": 13323.139240506329,
+          "mean_cache_bytes": 431605549.3670886,
+          "mean_mlx_active_bytes": 8480955056.341772,
+          "max_mlx_peak_bytes": 11583273992
+        },
+        "answer_processed_1": {
+          "n": 79,
+          "mean_cache_tokens": 13324.139240506329,
+          "mean_cache_bytes": 431683885.3670886,
+          "mean_mlx_active_bytes": 8481075542.2784815,
+          "max_mlx_peak_bytes": 11583273992
+        },
+        "after_generation": {
+          "n": 79,
+          "mean_cache_tokens": 13329.417721518987,
+          "mean_cache_bytes": 432097380.4556962,
+          "mean_mlx_active_bytes": 8481471756.518988,
+          "max_mlx_peak_bytes": 11583273992
+        },
+        "answer_processed_16": {
+          "n": 8,
+          "mean_cache_tokens": 13744.125,
+          "mean_cache_bytes": 445800888,
+          "mean_mlx_active_bytes": 8495719511.25,
+          "max_mlx_peak_bytes": 11542936584
+        }
+      }
+    },
+    {
+      "benchmark": "longbench",
+      "task": "multifieldqa_en",
+      "context_length": 4096,
+      "n": 21,
+      "n_ok": 21,
+      "n_failed": 0,
+      "n_oom": 0,
+      "mean_score": 40.2318917403212,
+      "mean_n_input_tokens": 2714.4285714285716,
+      "mean_n_context_tokens": 2662.5714285714284,
+      "mean_n_generated_tokens": 21.38095238095238,
+      "mean_cache_bytes_estimated": 85740425.14285715,
+      "mean_cache_bytes_estimated_final": 91466413.71428572,
+      "cache_bytes_labels": [
+        "measured_cache_buffers"
+      ],
+      "mean_effective_bits": 3.4941867514203904,
+      "metric": "LongBench qa_f1_score (0-100)",
+      "perplexity": null,
+      "median_prefill_context_s": 0.9271374170057243,
+      "median_convert_s": 0.021161875003599562,
+      "median_question_prefill_s": 0.09611229199799709,
+      "mean_cache_bytes_measured": 85740425.14285715,
+      "max_mlx_peak_bytes": 9360767248,
+      "mean_cache_saving_fraction": 0.7929046930507959,
+      "workloads": [
+        "quality"
+      ],
+      "memory_checkpoints": {
+        "before_ingestion": {
+          "n": 21,
+          "mean_cache_tokens": 0,
+          "mean_cache_bytes": 0,
+          "mean_mlx_active_bytes": 8044936200,
+          "max_mlx_peak_bytes": 0
+        },
+        "after_ingestion": {
+          "n": 21,
+          "mean_cache_tokens": 2662.5714285714284,
+          "mean_cache_bytes": 411640978.28571427,
+          "mean_mlx_active_bytes": 8456577178.285714,
+          "max_mlx_peak_bytes": 9360767248
+        },
+        "after_conversion": {
+          "n": 21,
+          "mean_cache_tokens": 2662.5714285714284,
+          "mean_cache_bytes": 85740425.14285715,
+          "mean_mlx_active_bytes": 8133670052.571428,
+          "max_mlx_peak_bytes": 9360767248
+        },
+        "after_question": {
+          "n": 21,
+          "mean_cache_tokens": 2714.4285714285716,
+          "mean_cache_bytes": 89802706.28571428,
+          "mean_mlx_active_bytes": 8138317001.333333,
+          "max_mlx_peak_bytes": 9360767248
+        },
+        "answer_processed_1": {
+          "n": 21,
+          "mean_cache_tokens": 2715.4285714285716,
+          "mean_cache_bytes": 89881042.28571428,
+          "mean_mlx_active_bytes": 8138412003,
+          "max_mlx_peak_bytes": 9360767248
+        },
+        "answer_processed_16": {
+          "n": 9,
+          "mean_cache_tokens": 2477,
+          "mean_cache_bytes": 83010048,
+          "mean_mlx_active_bytes": 8131825082.222222,
+          "max_mlx_peak_bytes": 9360767248
+        },
+        "after_generation": {
+          "n": 21,
+          "mean_cache_tokens": 2735.6666666666665,
+          "mean_cache_bytes": 91466413.71428572,
+          "mean_mlx_active_bytes": 8140135277.238095,
+          "max_mlx_peak_bytes": 9360767248
+        },
+        "answer_processed_32": {
+          "n": 6,
+          "mean_cache_tokens": 2459,
+          "mean_cache_bytes": 83209536,
+          "mean_mlx_active_bytes": 8132257276,
+          "max_mlx_peak_bytes": 9360767248
+        }
+      }
+    },
+    {
+      "benchmark": "longbench",
+      "task": "multifieldqa_en",
+      "context_length": 8192,
+      "n": 38,
+      "n_ok": 38,
+      "n_failed": 0,
+      "n_oom": 0,
+      "mean_score": 48.15048109410204,
+      "mean_n_input_tokens": 6264.421052631579,
+      "mean_n_context_tokens": 6213.105263157895,
+      "mean_n_generated_tokens": 25.842105263157894,
+      "mean_cache_bytes_estimated": 200083513.2631579,
+      "mean_cache_bytes_estimated_final": 206119508.21052632,
+      "cache_bytes_labels": [
+        "measured_cache_buffers"
+      ],
+      "mean_effective_bits": 3.4942887777568576,
+      "metric": "LongBench qa_f1_score (0-100)",
+      "perplexity": null,
+      "median_prefill_context_s": 2.623116457994911,
+      "median_convert_s": 0.04489908349933103,
+      "median_question_prefill_s": 0.12639870850398438,
+      "mean_cache_bytes_measured": 200083513.2631579,
+      "max_mlx_peak_bytes": 9973857288,
+      "mean_cache_saving_fraction": 0.7870678170193693,
+      "workloads": [
+        "quality"
+      ],
+      "memory_checkpoints": {
+        "before_ingestion": {
+          "n": 38,
+          "mean_cache_tokens": 0,
+          "mean_cache_bytes": 0,
+          "mean_mlx_active_bytes": 8044936200,
+          "max_mlx_peak_bytes": 0
+        },
+        "after_ingestion": {
+          "n": 38,
+          "mean_cache_tokens": 6213.105263157895,
+          "mean_cache_bytes": 938751461.0526316,
+          "mean_mlx_active_bytes": 8983687661.052631,
+          "max_mlx_peak_bytes": 9890462772
+        },
+        "after_conversion": {
+          "n": 38,
+          "mean_cache_tokens": 6213.105263157895,
+          "mean_cache_bytes": 200083513.2631579,
+          "mean_mlx_active_bytes": 8248725082.526316,
+          "max_mlx_peak_bytes": 9973857288
+        },
+        "after_question": {
+          "n": 38,
+          "mean_cache_tokens": 6264.421052631579,
+          "mean_cache_bytes": 204103386.9473684,
+          "mean_mlx_active_bytes": 8253489885.236842,
+          "max_mlx_peak_bytes": 9973857288
+        },
+        "answer_processed_1": {
+          "n": 38,
+          "mean_cache_tokens": 6265.421052631579,
+          "mean_cache_bytes": 204181722.9473684,
+          "mean_mlx_active_bytes": 8253680708.763158,
+          "max_mlx_peak_bytes": 9973857288
+        },
+        "answer_processed_16": {
+          "n": 21,
+          "mean_cache_tokens": 6518.333333333333,
+          "mean_cache_bytes": 212999862.85714287,
+          "mean_mlx_active_bytes": 8262318799,
+          "max_mlx_peak_bytes": 9965796360
+        },
+        "answer_processed_32": {
+          "n": 13,
+          "mean_cache_tokens": 6735.923076923077,
+          "mean_cache_bytes": 220767153.23076922,
+          "mean_mlx_active_bytes": 8270372499.384615,
+          "max_mlx_peak_bytes": 9965796360
+        },
+        "after_generation": {
+          "n": 38,
+          "mean_cache_tokens": 6290.1578947368425,
+          "mean_cache_bytes": 206119508.21052632,
+          "mean_mlx_active_bytes": 8255395502.894737,
+          "max_mlx_peak_bytes": 9973857288
+        }
+      }
+    },
+    {
+      "benchmark": "longbench",
+      "task": "multifieldqa_en",
+      "context_length": 16384,
+      "n": 49,
+      "n_ok": 49,
+      "n_failed": 0,
+      "n_oom": 0,
+      "mean_score": 41.69625951719947,
+      "mean_n_input_tokens": 10319,
+      "mean_n_context_tokens": 10266.020408163266,
+      "mean_n_generated_tokens": 29.46938775510204,
+      "mean_cache_bytes_estimated": 330592472.81632656,
+      "mean_cache_bytes_estimated_final": 337043202.6122449,
+      "cache_bytes_labels": [
+        "measured_cache_buffers"
+      ],
+      "mean_effective_bits": 3.4942029135955095,
+      "metric": "LongBench qa_f1_score (0-100)",
+      "perplexity": null,
+      "median_prefill_context_s": 4.370290957987891,
+      "median_convert_s": 0.06642583299253602,
+      "median_question_prefill_s": 0.15562666598998476,
+      "mean_cache_bytes_measured": 330592472.81632656,
+      "max_mlx_peak_bytes": 11307858952,
+      "mean_cache_saving_fraction": 0.7847098437800953,
+      "workloads": [
+        "quality"
+      ],
+      "memory_checkpoints": {
+        "before_ingestion": {
+          "n": 49,
+          "mean_cache_tokens": 0,
+          "mean_cache_bytes": 0,
+          "mean_mlx_active_bytes": 8044936200,
+          "max_mlx_peak_bytes": 0
+        },
+        "after_ingestion": {
+          "n": 49,
+          "mean_cache_tokens": 10266.020408163266,
+          "mean_cache_bytes": 1535372058.122449,
+          "mean_mlx_active_bytes": 9580308258.12245,
+          "max_mlx_peak_bytes": 10773396520
+        },
+        "after_conversion": {
+          "n": 49,
+          "mean_cache_tokens": 10266.020408163266,
+          "mean_cache_bytes": 330592472.81632656,
+          "mean_mlx_active_bytes": 8379454680.979591,
+          "max_mlx_peak_bytes": 11307858952
+        },
+        "after_question": {
+          "n": 49,
+          "mean_cache_tokens": 10319,
+          "mean_cache_bytes": 334742682.122449,
+          "mean_mlx_active_bytes": 8384184186.612245,
+          "max_mlx_peak_bytes": 11307858952
+        },
+        "answer_processed_1": {
+          "n": 49,
+          "mean_cache_tokens": 10320,
+          "mean_cache_bytes": 334821018.122449,
+          "mean_mlx_active_bytes": 8384442961.489796,
+          "max_mlx_peak_bytes": 11307858952
+        },
+        "answer_processed_16": {
+          "n": 32,
+          "mean_cache_tokens": 10710.84375,
+          "mean_cache_bytes": 348100362,
+          "mean_mlx_active_bytes": 8397623494.09375,
+          "max_mlx_peak_bytes": 11307858952
+        },
+        "after_generation": {
+          "n": 49,
+          "mean_cache_tokens": 10348.367346938776,
+          "mean_cache_bytes": 337043202.6122449,
+          "mean_mlx_active_bytes": 8386771887.102041,
+          "max_mlx_peak_bytes": 11307858952
+        },
+        "answer_processed_32": {
+          "n": 20,
+          "mean_cache_tokens": 10384.45,
+          "mean_cache_bytes": 338331196.8,
+          "mean_mlx_active_bytes": 8388302786.5,
+          "max_mlx_peak_bytes": 11307858952
+        }
+      }
+    },
+    {
+      "benchmark": "longbench",
+      "task": "qasper",
+      "context_length": 4096,
+      "n": 51,
+      "n_ok": 51,
+      "n_failed": 0,
+      "n_oom": 0,
+      "mean_score": 35.90699542231996,
+      "mean_n_input_tokens": 3159.8627450980393,
+      "mean_n_context_tokens": 3063.450980392157,
+      "mean_n_generated_tokens": 11.235294117647058,
+      "mean_cache_bytes_estimated": 98650469.64705883,
+      "mean_cache_bytes_estimated_final": 107083109.64705883,
+      "cache_bytes_labels": [
+        "measured_cache_buffers"
+      ],
+      "mean_effective_bits": 3.494171158010471,
+      "metric": "LongBench qa_f1_score (0-100)",
+      "perplexity": null,
+      "median_prefill_context_s": 1.1662910830054898,
+      "median_convert_s": 0.02411525000934489,
+      "median_question_prefill_s": 0.1499557079951046,
+      "mean_cache_bytes_measured": 98650469.64705883,
+      "max_mlx_peak_bytes": 9296148380,
+      "mean_cache_saving_fraction": 0.7908221882996412,
+      "workloads": [
+        "quality"
+      ],
+      "memory_checkpoints": {
+        "before_ingestion": {
+          "n": 51,
+          "mean_cache_tokens": 0,
+          "mean_cache_bytes": 0,
+          "mean_mlx_active_bytes": 8044936200,
+          "max_mlx_peak_bytes": 0
+        },
+        "after_ingestion": {
+          "n": 51,
+          "mean_cache_tokens": 3063.450980392157,
+          "mean_cache_bytes": 471489114.35294116,
+          "mean_mlx_active_bytes": 8516425314.3529415,
+          "max_mlx_peak_bytes": 9296148380
+        },
+        "after_conversion": {
+          "n": 51,
+          "mean_cache_tokens": 3063.450980392157,
+          "mean_cache_bytes": 98650469.64705883,
+          "mean_mlx_active_bytes": 8147427070.588235,
+          "max_mlx_peak_bytes": 9296148380
+        },
+        "after_question": {
+          "n": 51,
+          "mean_cache_tokens": 3159.8627450980393,
+          "mean_cache_bytes": 106202981.64705883,
+          "mean_mlx_active_bytes": 8155457892.235294,
+          "max_mlx_peak_bytes": 9296148380
+        },
+        "answer_processed_1": {
+          "n": 51,
+          "mean_cache_tokens": 3160.8627450980393,
+          "mean_cache_bytes": 106281317.64705883,
+          "mean_mlx_active_bytes": 8155702450.039216,
+          "max_mlx_peak_bytes": 9296148380
+        },
+        "answer_processed_16": {
+          "n": 14,
+          "mean_cache_tokens": 3129,
+          "mean_cache_bytes": 105965362.28571428,
+          "mean_mlx_active_bytes": 8155181166,
+          "max_mlx_peak_bytes": 9255417312
+        },
+        "answer_processed_32": {
+          "n": 3,
+          "mean_cache_tokens": 3056.3333333333335,
+          "mean_cache_bytes": 104351232,
+          "mean_mlx_active_bytes": 8152764497.333333,
+          "max_mlx_peak_bytes": 9130089500
+        },
+        "after_generation": {
+          "n": 51,
+          "mean_cache_tokens": 3171.098039215686,
+          "mean_cache_bytes": 107083109.64705883,
+          "mean_mlx_active_bytes": 8156691689.254902,
+          "max_mlx_peak_bytes": 9296148380
+        }
+      }
+    },
+    {
+      "benchmark": "longbench",
+      "task": "qasper",
+      "context_length": 8192,
+      "n": 103,
+      "n_ok": 103,
+      "n_failed": 0,
+      "n_oom": 0,
+      "mean_score": 33.232764963388526,
+      "mean_n_input_tokens": 5525.320388349514,
+      "mean_n_context_tokens": 5428.902912621359,
+      "mean_n_generated_tokens": 13.631067961165048,
+      "mean_cache_bytes_estimated": 174826446.29126215,
+      "mean_cache_bytes_estimated_final": 183447209.00970873,
+      "cache_bytes_labels": [
+        "measured_cache_buffers"
+      ],
+      "mean_effective_bits": 3.4942349179746186,
+      "metric": "LongBench qa_f1_score (0-100)",
+      "perplexity": null,
+      "median_prefill_context_s": 2.1670651250024093,
+      "median_convert_s": 0.03888766700401902,
+      "median_question_prefill_s": 0.1831460419925861,
+      "mean_cache_bytes_measured": 174826446.29126215,
+      "max_mlx_peak_bytes": 9925164040,
+      "mean_cache_saving_fraction": 0.7866866352458174,
+      "workloads": [
+        "quality"
+      ],
+      "memory_checkpoints": {
+        "before_ingestion": {
+          "n": 103,
+          "mean_cache_tokens": 0,
+          "mean_cache_bytes": 0,
+          "mean_mlx_active_bytes": 8044936200,
+          "max_mlx_peak_bytes": 0
+        },
+        "after_ingestion": {
+          "n": 103,
+          "mean_cache_tokens": 5428.902912621359,
+          "mean_cache_bytes": 819110921.9417475,
+          "mean_mlx_active_bytes": 8864047121.941748,
+          "max_mlx_peak_bytes": 9810213952
+        },
+        "after_conversion": {
+          "n": 103,
+          "mean_cache_tokens": 5428.902912621359,
+          "mean_cache_bytes": 174826446.29126215,
+          "mean_mlx_active_bytes": 8223346788.271845,
+          "max_mlx_peak_bytes": 9925164040
+        },
+        "after_question": {
+          "n": 103,
+          "mean_cache_tokens": 5525.320388349514,
+          "mean_cache_bytes": 182379405.66990292,
+          "mean_mlx_active_bytes": 8231341168.699029,
+          "max_mlx_peak_bytes": 9925164040
+        },
+        "answer_processed_1": {
+          "n": 103,
+          "mean_cache_tokens": 5526.320388349514,
+          "mean_cache_bytes": 182457741.66990292,
+          "mean_mlx_active_bytes": 8231678607.45631,
+          "max_mlx_peak_bytes": 9925164040
+        },
+        "answer_processed_16": {
+          "n": 34,
+          "mean_cache_tokens": 5664.35294117647,
+          "mean_cache_bytes": 187598998.5882353,
+          "mean_mlx_active_bytes": 8236815134.470589,
+          "max_mlx_peak_bytes": 9925164040
+        },
+        "after_generation": {
+          "n": 103,
+          "mean_cache_tokens": 5538.9514563106795,
+          "mean_cache_bytes": 183447209.00970873,
+          "mean_mlx_active_bytes": 8232814779.2621355,
+          "max_mlx_peak_bytes": 9925164040
+        },
+        "answer_processed_32": {
+          "n": 11,
+          "mean_cache_tokens": 5833.454545454545,
+          "mean_cache_bytes": 193826827.63636363,
+          "mean_mlx_active_bytes": 8242666681.454545,
+          "max_mlx_peak_bytes": 9744055304
+        },
+        "answer_processed_64": {
+          "n": 1,
+          "mean_cache_tokens": 5893,
+          "mean_cache_bytes": 197307648,
+          "mean_mlx_active_bytes": 8245992968,
+          "max_mlx_peak_bytes": 9570794548
+        }
+      }
+    },
+    {
+      "benchmark": "longbench",
+      "task": "qasper",
+      "context_length": 16384,
+      "n": 12,
+      "n_ok": 12,
+      "n_failed": 0,
+      "n_oom": 0,
+      "mean_score": 20.169690608287098,
+      "mean_n_input_tokens": 10018.166666666666,
+      "mean_n_context_tokens": 9921.416666666666,
+      "mean_n_generated_tokens": 7.583333333333333,
+      "mean_cache_bytes_estimated": 319502496,
+      "mean_cache_bytes_estimated_final": 327675552,
+      "cache_bytes_labels": [
+        "measured_cache_buffers"
+      ],
+      "mean_effective_bits": 3.4942883220791034,
+      "metric": "LongBench qa_f1_score (0-100)",
+      "perplexity": null,
+      "median_prefill_context_s": 4.372357749998628,
+      "median_convert_s": 0.06570087450381834,
+      "median_question_prefill_s": 0.23950214550131932,
+      "mean_cache_bytes_measured": 319502496,
+      "max_mlx_peak_bytes": 11476958216,
+      "mean_cache_saving_fraction": 0.7849627750393877,
+      "workloads": [
+        "quality"
+      ],
+      "memory_checkpoints": {
+        "before_ingestion": {
+          "n": 12,
+          "mean_cache_tokens": 0,
+          "mean_cache_bytes": 0,
+          "mean_mlx_active_bytes": 8044936200,
+          "max_mlx_peak_bytes": 0
+        },
+        "after_ingestion": {
+          "n": 12,
+          "mean_cache_tokens": 9921.416666666666,
+          "mean_cache_bytes": 1484783616,
+          "mean_mlx_active_bytes": 9529719816,
+          "max_mlx_peak_bytes": 10990156840
+        },
+        "after_conversion": {
+          "n": 12,
+          "mean_cache_tokens": 9921.416666666666,
+          "mean_cache_bytes": 319502496,
+          "mean_mlx_active_bytes": 8368830130.666667,
+          "max_mlx_peak_bytes": 11476958216
+        },
+        "after_question": {
+          "n": 12,
+          "mean_cache_tokens": 10018.166666666666,
+          "mean_cache_bytes": 327081504,
+          "mean_mlx_active_bytes": 8376830392,
+          "max_mlx_peak_bytes": 11476958216
+        },
+        "answer_processed_1": {
+          "n": 12,
+          "mean_cache_tokens": 10019.166666666666,
+          "mean_cache_bytes": 327159840,
+          "mean_mlx_active_bytes": 8377155946.666667,
+          "max_mlx_peak_bytes": 11476958216
+        },
+        "after_generation": {
+          "n": 12,
+          "mean_cache_tokens": 10025.75,
+          "mean_cache_bytes": 327675552,
+          "mean_mlx_active_bytes": 8378023858.666667,
+          "max_mlx_peak_bytes": 11476958216
+        },
+        "answer_processed_16": {
+          "n": 1,
+          "mean_cache_tokens": 8233,
+          "mean_cache_bytes": 270302976,
+          "mean_mlx_active_bytes": 8320547080,
+          "max_mlx_peak_bytes": 9982770184
+        }
+      }
+    },
+    {
+      "benchmark": "pg19",
+      "task": "continuation",
+      "context_length": 4096,
+      "n": 80,
+      "n_ok": 80,
+      "n_failed": 0,
+      "n_oom": 0,
+      "mean_score": 2.784970263725624,
+      "mean_n_input_tokens": 4608,
+      "mean_n_context_tokens": 4096,
+      "mean_n_generated_tokens": null,
+      "mean_cache_bytes_estimated": 131917824,
+      "mean_cache_bytes_estimated_final": 171947520,
+      "cache_bytes_labels": [
+        "measured_cache_buffers"
+      ],
+      "mean_effective_bits": 3.49462890625,
+      "metric": "mean NLL, nats per scored token",
+      "perplexity": 16.199336161695673,
+      "median_prefill_context_s": 1.5510703125037253,
+      "median_convert_s": 0.024648603997775353,
+      "median_continuation_s": 0.5296910835022572,
+      "mean_cache_bytes_measured": 131917824,
+      "max_mlx_peak_bytes": 9292758056,
+      "mean_cache_saving_fraction": 0.781585693359375,
+      "workloads": [
+        "quality"
+      ],
+      "memory_checkpoints": {
+        "before_ingestion": {
+          "n": 80,
+          "mean_cache_tokens": 0,
+          "mean_cache_bytes": 0,
+          "mean_mlx_active_bytes": 8044936200,
+          "max_mlx_peak_bytes": 0
+        },
+        "after_ingestion": {
+          "n": 80,
+          "mean_cache_tokens": 4096,
+          "mean_cache_bytes": 603979776,
+          "mean_mlx_active_bytes": 8648915976,
+          "max_mlx_peak_bytes": 9292758056
+        },
+        "after_conversion": {
+          "n": 80,
+          "mean_cache_tokens": 4096,
+          "mean_cache_bytes": 131917824,
+          "mean_mlx_active_bytes": 8179989000,
+          "max_mlx_peak_bytes": 9292758056
+        },
+        "continuation_processed_256": {
+          "n": 80,
+          "mean_cache_tokens": 4352,
+          "mean_cache_bytes": 151971840,
+          "mean_mlx_active_bytes": 8355628552,
+          "max_mlx_peak_bytes": 9292758056
+        },
+        "continuation_processed_511": {
+          "n": 80,
+          "mean_cache_tokens": 4607,
+          "mean_cache_bytes": 171947520,
+          "mean_mlx_active_bytes": 8375071752,
+          "max_mlx_peak_bytes": 9292758056
+        },
+        "after_continuation": {
+          "n": 80,
+          "mean_cache_tokens": 4607,
+          "mean_cache_bytes": 171947520,
+          "mean_mlx_active_bytes": 8220092424,
+          "max_mlx_peak_bytes": 9292758056
+        }
+      }
+    },
+    {
+      "benchmark": "pg19",
+      "task": "continuation",
+      "context_length": 8192,
+      "n": 78,
+      "n_ok": 78,
+      "n_failed": 0,
+      "n_oom": 0,
+      "mean_score": 2.7413538260409416,
+      "mean_n_input_tokens": 8704,
+      "mean_n_context_tokens": 8192,
+      "mean_n_generated_tokens": null,
+      "mean_cache_bytes_estimated": 263779776,
+      "mean_cache_bytes_estimated_final": 303809472,
+      "cache_bytes_labels": [
+        "measured_cache_buffers"
+      ],
+      "mean_effective_bits": 3.4938888549804688,
+      "metric": "mean NLL, nats per scored token",
+      "perplexity": 15.507965979087187,
+      "median_prefill_context_s": 3.5058166255039396,
+      "median_convert_s": 0.04558741650544107,
+      "median_continuation_s": 0.8036260834996938,
+      "mean_cache_bytes_measured": 263779776,
+      "max_mlx_peak_bytes": 9988176904,
+      "mean_cache_saving_fraction": 0.7816319465637207,
+      "workloads": [
+        "quality"
+      ],
+      "memory_checkpoints": {
+        "before_ingestion": {
+          "n": 78,
+          "mean_cache_tokens": 0,
+          "mean_cache_bytes": 0,
+          "mean_mlx_active_bytes": 8044936200,
+          "max_mlx_peak_bytes": 0
+        },
+        "after_ingestion": {
+          "n": 78,
+          "mean_cache_tokens": 8192,
+          "mean_cache_bytes": 1207959552,
+          "mean_mlx_active_bytes": 9252895752,
+          "max_mlx_peak_bytes": 9930308648
+        },
+        "after_conversion": {
+          "n": 78,
+          "mean_cache_tokens": 8192,
+          "mean_cache_bytes": 263779776,
+          "mean_mlx_active_bytes": 8312716296,
+          "max_mlx_peak_bytes": 9988176904
+        },
+        "continuation_processed_256": {
+          "n": 78,
+          "mean_cache_tokens": 8448,
+          "mean_cache_bytes": 283833792,
+          "mean_mlx_active_bytes": 8488355848,
+          "max_mlx_peak_bytes": 9988176904
+        },
+        "continuation_processed_511": {
+          "n": 78,
+          "mean_cache_tokens": 8703,
+          "mean_cache_bytes": 303809472,
+          "mean_mlx_active_bytes": 8507799048,
+          "max_mlx_peak_bytes": 9988176904
+        },
+        "after_continuation": {
+          "n": 78,
+          "mean_cache_tokens": 8703,
+          "mean_cache_bytes": 303809472,
+          "mean_mlx_active_bytes": 8352819720,
+          "max_mlx_peak_bytes": 9988176904
+        }
+      }
+    },
+    {
+      "benchmark": "pg19",
+      "task": "continuation",
+      "context_length": 16384,
+      "n": 75,
+      "n_ok": 75,
+      "n_failed": 0,
+      "n_oom": 0,
+      "mean_score": 2.8443000641167746,
+      "mean_n_input_tokens": 16896,
+      "mean_n_context_tokens": 16384,
+      "mean_n_generated_tokens": null,
+      "mean_cache_bytes_estimated": 527615424,
+      "mean_cache_bytes_estimated_final": 567645120,
+      "cache_bytes_labels": [
+        "measured_cache_buffers"
+      ],
+      "mean_effective_bits": 3.4942588806152344,
+      "metric": "mean NLL, nats per scored token",
+      "perplexity": 17.18952289339261,
+      "median_prefill_context_s": 9.549499959000968,
+      "median_convert_s": 0.09440370798984077,
+      "median_continuation_s": 1.3831199170090258,
+      "mean_cache_bytes_measured": 527615424,
+      "max_mlx_peak_bytes": 11599952904,
+      "mean_cache_saving_fraction": 0.7816088199615479,
+      "workloads": [
+        "quality"
+      ],
+      "memory_checkpoints": {
+        "before_ingestion": {
+          "n": 75,
+          "mean_cache_tokens": 0,
+          "mean_cache_bytes": 0,
+          "mean_mlx_active_bytes": 8044936200,
+          "max_mlx_peak_bytes": 0
+        },
+        "after_ingestion": {
+          "n": 75,
+          "mean_cache_tokens": 16384,
+          "mean_cache_bytes": 2415919104,
+          "mean_mlx_active_bytes": 10460855304,
+          "max_mlx_peak_bytes": 11092163624
+        },
+        "after_conversion": {
+          "n": 75,
+          "mean_cache_tokens": 16384,
+          "mean_cache_bytes": 527615424,
+          "mean_mlx_active_bytes": 8576384008,
+          "max_mlx_peak_bytes": 11599952904
+        },
+        "continuation_processed_256": {
+          "n": 75,
+          "mean_cache_tokens": 16640,
+          "mean_cache_bytes": 547669440,
+          "mean_mlx_active_bytes": 8752023560,
+          "max_mlx_peak_bytes": 11599952904
+        },
+        "continuation_processed_511": {
+          "n": 75,
+          "mean_cache_tokens": 16895,
+          "mean_cache_bytes": 567645120,
+          "mean_mlx_active_bytes": 8771466760,
+          "max_mlx_peak_bytes": 11599952904
+        },
+        "after_continuation": {
+          "n": 75,
+          "mean_cache_tokens": 16895,
+          "mean_cache_bytes": 567645120,
+          "mean_mlx_active_bytes": 8616487432,
+          "max_mlx_peak_bytes": 11599952904
+        }
+      }
+    },
+    {
+      "benchmark": "ruler",
+      "task": "niah_multiquery",
+      "context_length": 4096,
+      "n": 37,
+      "n_ok": 37,
+      "n_failed": 0,
+      "n_oom": 0,
+      "mean_score": 94.5945945945946,
+      "mean_n_input_tokens": 3657.2432432432433,
+      "mean_n_context_tokens": 3586.027027027027,
+      "mean_n_generated_tokens": 42.5945945945946,
+      "mean_cache_bytes_estimated": 115479328.86486487,
+      "mean_cache_bytes_estimated_final": 124394812.54054055,
+      "cache_bytes_labels": [
+        "measured_cache_buffers"
+      ],
+      "mean_effective_bits": 3.4941860710724035,
+      "metric": "RULER string match (0-100)",
+      "perplexity": null,
+      "median_prefill_context_s": 1.330441250000149,
+      "median_convert_s": 0.02912254200055031,
+      "median_question_prefill_s": 0.15551883399893995,
+      "mean_cache_bytes_measured": 115479328.86486487,
+      "max_mlx_peak_bytes": 9378314708,
+      "mean_cache_saving_fraction": 0.7856624527929231,
+      "workloads": [
+        "quality"
+      ],
+      "memory_checkpoints": {
+        "before_ingestion": {
+          "n": 37,
+          "mean_cache_tokens": 0,
+          "mean_cache_bytes": 0,
+          "mean_mlx_active_bytes": 8044936200,
+          "max_mlx_peak_bytes": 0
+        },
+        "after_ingestion": {
+          "n": 37,
+          "mean_cache_tokens": 3586.027027027027,
+          "mean_cache_bytes": 539704901.1891892,
+          "mean_mlx_active_bytes": 8584641101.189189,
+          "max_mlx_peak_bytes": 9378314708
+        },
+        "after_conversion": {
+          "n": 37,
+          "mean_cache_tokens": 3586.027027027027,
+          "mean_cache_bytes": 115479328.86486487,
+          "mean_mlx_active_bytes": 8164981816.324325,
+          "max_mlx_peak_bytes": 9378314708
+        },
+        "after_question": {
+          "n": 37,
+          "mean_cache_tokens": 3657.2432432432433,
+          "mean_cache_bytes": 121058122.37837838,
+          "mean_mlx_active_bytes": 8171242669.945946,
+          "max_mlx_peak_bytes": 9378314708
+        },
+        "answer_processed_1": {
+          "n": 37,
+          "mean_cache_tokens": 3658.2432432432433,
+          "mean_cache_bytes": 121136458.37837838,
+          "mean_mlx_active_bytes": 8171272611.567568,
+          "max_mlx_peak_bytes": 9378314708
+        },
+        "answer_processed_16": {
+          "n": 37,
+          "mean_cache_tokens": 3673.2432432432433,
+          "mean_cache_bytes": 122311498.37837838,
+          "mean_mlx_active_bytes": 8172711449.081081,
+          "max_mlx_peak_bytes": 9378314708
+        },
+        "answer_processed_32": {
+          "n": 37,
+          "mean_cache_tokens": 3689.2432432432433,
+          "mean_cache_bytes": 123564874.37837838,
+          "mean_mlx_active_bytes": 8173941404.864865,
+          "max_mlx_peak_bytes": 9378314708
+        },
+        "after_generation": {
+          "n": 37,
+          "mean_cache_tokens": 3699.837837837838,
+          "mean_cache_bytes": 124394812.54054055,
+          "mean_mlx_active_bytes": 8174585730.594595,
+          "max_mlx_peak_bytes": 9378314708
+        },
+        "answer_processed_64": {
+          "n": 1,
+          "mean_cache_tokens": 3448,
+          "mean_cache_bytes": 117245376,
+          "mean_mlx_active_bytes": 8167723828,
+          "max_mlx_peak_bytes": 9196941316
+        }
+      }
+    },
+    {
+      "benchmark": "ruler",
+      "task": "niah_multiquery",
+      "context_length": 8192,
+      "n": 40,
+      "n_ok": 40,
+      "n_failed": 0,
+      "n_oom": 0,
+      "mean_score": 82.5,
+      "mean_n_input_tokens": 7962.6,
+      "mean_n_context_tokens": 7891.2,
+      "mean_n_generated_tokens": 42.675,
+      "mean_cache_bytes_estimated": 254122790.4,
+      "mean_cache_bytes_estimated_final": 263055052.8,
+      "cache_bytes_labels": [
+        "measured_cache_buffers"
+      ],
+      "mean_effective_bits": 3.4942811584963662,
+      "metric": "RULER string match (0-100)",
+      "perplexity": null,
+      "median_prefill_context_s": 3.7940462919978017,
+      "median_convert_s": 0.05966991649984266,
+      "median_question_prefill_s": 0.2149913954999647,
+      "mean_cache_bytes_measured": 254122790.4,
+      "max_mlx_peak_bytes": 9974348808,
+      "mean_cache_saving_fraction": 0.7863130784034729,
+      "workloads": [
+        "quality"
+      ],
+      "memory_checkpoints": {
+        "before_ingestion": {
+          "n": 40,
+          "mean_cache_tokens": 0,
+          "mean_cache_bytes": 0,
+          "mean_mlx_active_bytes": 8044936200,
+          "max_mlx_peak_bytes": 0
+        },
+        "after_ingestion": {
+          "n": 40,
+          "mean_cache_tokens": 7891.2,
+          "mean_cache_bytes": 1189085184,
+          "mean_mlx_active_bytes": 9234021384,
+          "max_mlx_peak_bytes": 9883679784
+        },
+        "after_conversion": {
+          "n": 40,
+          "mean_cache_tokens": 7891.2,
+          "mean_cache_bytes": 254122790.4,
+          "mean_mlx_active_bytes": 8303574024,
+          "max_mlx_peak_bytes": 9974348808
+        },
+        "after_question": {
+          "n": 40,
+          "mean_cache_tokens": 7962.6,
+          "mean_cache_bytes": 259715980.8,
+          "mean_mlx_active_bytes": 8309880047.2,
+          "max_mlx_peak_bytes": 9974348808
+        },
+        "answer_processed_1": {
+          "n": 40,
+          "mean_cache_tokens": 7963.6,
+          "mean_cache_bytes": 259794316.8,
+          "mean_mlx_active_bytes": 8309909513.6,
+          "max_mlx_peak_bytes": 9974348808
+        },
+        "answer_processed_16": {
+          "n": 40,
+          "mean_cache_tokens": 7978.6,
+          "mean_cache_bytes": 260969356.8,
+          "mean_mlx_active_bytes": 8311382168.7,
+          "max_mlx_peak_bytes": 9974348808
+        },
+        "answer_processed_32": {
+          "n": 40,
+          "mean_cache_tokens": 7994.6,
+          "mean_cache_bytes": 262222732.8,
+          "mean_mlx_active_bytes": 8312612236.6,
+          "max_mlx_peak_bytes": 9974348808
+        },
+        "after_generation": {
+          "n": 40,
+          "mean_cache_tokens": 8005.225,
+          "mean_cache_bytes": 263055052.8,
+          "mean_mlx_active_bytes": 8313078233.4,
+          "max_mlx_peak_bytes": 9974348808
+        },
+        "answer_processed_64": {
+          "n": 2,
+          "mean_cache_tokens": 7876.5,
+          "mean_cache_bytes": 259731072,
+          "mean_mlx_active_bytes": 8310526316,
+          "max_mlx_peak_bytes": 9974348808
+        }
+      }
+    },
+    {
+      "benchmark": "ruler",
+      "task": "niah_multiquery",
+      "context_length": 16384,
+      "n": 41,
+      "n_ok": 41,
+      "n_failed": 0,
+      "n_oom": 0,
+      "mean_score": 91.46341463414635,
+      "mean_n_input_tokens": 16127.219512195123,
+      "mean_n_context_tokens": 16055.926829268292,
+      "mean_n_generated_tokens": 56.21951219512195,
+      "mean_cache_bytes_estimated": 517039530.14634144,
+      "mean_cache_bytes_estimated_final": 527028325.4634146,
+      "cache_bytes_labels": [
+        "measured_cache_buffers"
+      ],
+      "mean_effective_bits": 3.4941852563241906,
+      "metric": "RULER string match (0-100)",
+      "perplexity": null,
+      "median_prefill_context_s": 9.950238083998556,
+      "median_convert_s": 0.1221821670042118,
+      "median_question_prefill_s": 0.31924345799779985,
+      "mean_cache_bytes_measured": 517039530.14634144,
+      "max_mlx_peak_bytes": 11589303304,
+      "mean_cache_saving_fraction": 0.7840177761486062,
+      "workloads": [
+        "quality"
+      ],
+      "memory_checkpoints": {
+        "before_ingestion": {
+          "n": 41,
+          "mean_cache_tokens": 0,
+          "mean_cache_bytes": 0,
+          "mean_mlx_active_bytes": 8044936200,
+          "max_mlx_peak_bytes": 0
+        },
+        "after_ingestion": {
+          "n": 41,
+          "mean_cache_tokens": 16055.926829268292,
+          "mean_cache_bytes": 2393822282.9268293,
+          "mean_mlx_active_bytes": 10438758482.926828,
+          "max_mlx_peak_bytes": 11053857832
+        },
+        "after_conversion": {
+          "n": 41,
+          "mean_cache_tokens": 16055.926829268292,
+          "mean_cache_bytes": 517039530.14634144,
+          "mean_mlx_active_bytes": 8566486473.560976,
+          "max_mlx_peak_bytes": 11589303304
+        },
+        "after_question": {
+          "n": 41,
+          "mean_cache_tokens": 16127.219512195123,
+          "mean_cache_bytes": 522624313.75609756,
+          "mean_mlx_active_bytes": 8572744763.512196,
+          "max_mlx_peak_bytes": 11589303304
+        },
+        "answer_processed_1": {
+          "n": 41,
+          "mean_cache_tokens": 16128.219512195123,
+          "mean_cache_bytes": 522702649.75609756,
+          "mean_mlx_active_bytes": 8572775485.073171,
+          "max_mlx_peak_bytes": 11589303304
+        },
+        "answer_processed_16": {
+          "n": 41,
+          "mean_cache_tokens": 16143.219512195123,
+          "mean_cache_bytes": 523877689.75609756,
+          "mean_mlx_active_bytes": 8574269326.439024,
+          "max_mlx_peak_bytes": 11589303304
+        },
+        "answer_processed_32": {
+          "n": 41,
+          "mean_cache_tokens": 16159.219512195123,
+          "mean_cache_bytes": 525131065.75609756,
+          "mean_mlx_active_bytes": 8575485946.926829,
+          "max_mlx_peak_bytes": 11589303304
+        },
+        "after_generation": {
+          "n": 41,
+          "mean_cache_tokens": 16183.439024390244,
+          "mean_cache_bytes": 527028325.4634146,
+          "mean_mlx_active_bytes": 8577143106.341463,
+          "max_mlx_peak_bytes": 11589303304
+        },
+        "answer_processed_64": {
+          "n": 2,
+          "mean_cache_tokens": 16069.5,
+          "mean_cache_bytes": 523699776,
+          "mean_mlx_active_bytes": 8574218548,
+          "max_mlx_peak_bytes": 11579767816
+        }
+      }
+    },
+    {
+      "benchmark": "ruler",
+      "task": "niah_multivalue",
+      "context_length": 4096,
+      "n": 40,
+      "n_ok": 40,
+      "n_failed": 0,
+      "n_oom": 0,
+      "mean_score": 83.125,
+      "mean_n_input_tokens": 3820.15,
+      "mean_n_context_tokens": 3778.7,
+      "mean_n_generated_tokens": 35.125,
+      "mean_cache_bytes_estimated": 121683729.6,
+      "mean_cache_bytes_estimated_final": 127680350.4,
+      "cache_bytes_labels": [
+        "measured_cache_buffers"
+      ],
+      "mean_effective_bits": 3.4942077716422997,
+      "metric": "RULER string match (0-100)",
+      "perplexity": null,
+      "median_prefill_context_s": 1.6398627085000044,
+      "median_convert_s": 0.03289187499831314,
+      "median_question_prefill_s": 0.10948185450251913,
+      "mean_cache_bytes_measured": 121683729.6,
+      "max_mlx_peak_bytes": 9387653688,
+      "mean_cache_saving_fraction": 0.7908954450062343,
+      "workloads": [
+        "quality"
+      ],
+      "memory_checkpoints": {
+        "before_ingestion": {
+          "n": 40,
+          "mean_cache_tokens": 0,
+          "mean_cache_bytes": 0,
+          "mean_mlx_active_bytes": 8044936200,
+          "max_mlx_peak_bytes": 0
+        },
+        "after_ingestion": {
+          "n": 40,
+          "mean_cache_tokens": 3778.7,
+          "mean_cache_bytes": 581330534.4,
+          "mean_mlx_active_bytes": 8626266734.4,
+          "max_mlx_peak_bytes": 9387653688
+        },
+        "after_conversion": {
+          "n": 40,
+          "mean_cache_tokens": 3778.7,
+          "mean_cache_bytes": 121683729.6,
+          "mean_mlx_active_bytes": 8170737513.6,
+          "max_mlx_peak_bytes": 9387653688
+        },
+        "after_question": {
+          "n": 40,
+          "mean_cache_tokens": 3820.15,
+          "mean_cache_bytes": 124930756.8,
+          "mean_mlx_active_bytes": 8174483744.9,
+          "max_mlx_peak_bytes": 9387653688
+        },
+        "answer_processed_1": {
+          "n": 40,
+          "mean_cache_tokens": 3821.15,
+          "mean_cache_bytes": 125009092.8,
+          "mean_mlx_active_bytes": 8174519743.3,
+          "max_mlx_peak_bytes": 9387653688
+        },
+        "answer_processed_16": {
+          "n": 40,
+          "mean_cache_tokens": 3836.15,
+          "mean_cache_bytes": 126184132.8,
+          "mean_mlx_active_bytes": 8175980289.6,
+          "max_mlx_peak_bytes": 9387653688
+        },
+        "after_generation": {
+          "n": 40,
+          "mean_cache_tokens": 3855.25,
+          "mean_cache_bytes": 127680350.4,
+          "mean_mlx_active_bytes": 8177426076.8,
+          "max_mlx_peak_bytes": 9387653688
+        },
+        "answer_processed_32": {
+          "n": 20,
+          "mean_cache_tokens": 3758.4,
+          "mean_cache_bytes": 124418505.6,
+          "mean_mlx_active_bytes": 8174264280,
+          "max_mlx_peak_bytes": 9387653688
+        },
+        "answer_processed_64": {
+          "n": 1,
+          "mean_cache_tokens": 4070,
+          "mean_cache_bytes": 135895680,
+          "mean_mlx_active_bytes": 8185355100,
+          "max_mlx_peak_bytes": 9386179112
+        }
+      }
+    },
+    {
+      "benchmark": "ruler",
+      "task": "niah_multivalue",
+      "context_length": 8192,
+      "n": 39,
+      "n_ok": 39,
+      "n_failed": 0,
+      "n_oom": 0,
+      "mean_score": 75.0,
+      "mean_n_input_tokens": 7738.538461538462,
+      "mean_n_context_tokens": 7697.333333333333,
+      "mean_n_generated_tokens": 33.46153846153846,
+      "mean_cache_bytes_estimated": 247869917.53846154,
+      "mean_cache_bytes_estimated_final": 253716996.92307693,
+      "cache_bytes_labels": [
+        "measured_cache_buffers"
+      ],
+      "mean_effective_bits": 3.49415127536542,
+      "metric": "RULER string match (0-100)",
+      "perplexity": null,
+      "median_prefill_context_s": 3.540984292005305,
+      "median_convert_s": 0.057076165998296347,
+      "median_question_prefill_s": 0.13607137499639066,
+      "mean_cache_bytes_measured": 247869917.53846154,
+      "max_mlx_peak_bytes": 9977789448,
+      "mean_cache_saving_fraction": 0.7862708018376278,
+      "workloads": [
+        "quality"
+      ],
+      "memory_checkpoints": {
+        "before_ingestion": {
+          "n": 39,
+          "mean_cache_tokens": 0,
+          "mean_cache_bytes": 0,
+          "mean_mlx_active_bytes": 8044936200,
+          "max_mlx_peak_bytes": 0
+        },
+        "after_ingestion": {
+          "n": 39,
+          "mean_cache_tokens": 7697.333333333333,
+          "mean_cache_bytes": 1159563736.6153846,
+          "mean_mlx_active_bytes": 9204499936.615385,
+          "max_mlx_peak_bytes": 9893608488
+        },
+        "after_conversion": {
+          "n": 39,
+          "mean_cache_tokens": 7697.333333333333,
+          "mean_cache_bytes": 247869917.53846154,
+          "mean_mlx_active_bytes": 8297078398.153846,
+          "max_mlx_peak_bytes": 9977789448
+        },
+        "after_question": {
+          "n": 39,
+          "mean_cache_tokens": 7738.538461538462,
+          "mean_cache_bytes": 251097762.46153846,
+          "mean_mlx_active_bytes": 8300824399.384615,
+          "max_mlx_peak_bytes": 9977789448
+        },
+        "answer_processed_1": {
+          "n": 39,
+          "mean_cache_tokens": 7739.538461538462,
+          "mean_cache_bytes": 251176098.46153846,
+          "mean_mlx_active_bytes": 8300858211.076923,
+          "max_mlx_peak_bytes": 9977789448
+        },
+        "answer_processed_16": {
+          "n": 39,
+          "mean_cache_tokens": 7754.538461538462,
+          "mean_cache_bytes": 252351138.46153846,
+          "mean_mlx_active_bytes": 8302278594.256411,
+          "max_mlx_peak_bytes": 9977789448
+        },
+        "after_generation": {
+          "n": 39,
+          "mean_cache_tokens": 7771.974358974359,
+          "mean_cache_bytes": 253716996.92307693,
+          "mean_mlx_active_bytes": 8303710553.230769,
+          "max_mlx_peak_bytes": 9977789448
+        },
+        "answer_processed_32": {
+          "n": 14,
+          "mean_cache_tokens": 7687.857142857143,
+          "mean_cache_bytes": 250968507.42857143,
+          "mean_mlx_active_bytes": 8300741500.571428,
+          "max_mlx_peak_bytes": 9977789448
+        },
+        "answer_processed_64": {
+          "n": 1,
+          "mean_cache_tokens": 8175,
+          "mean_cache_bytes": 268076736,
+          "mean_mlx_active_bytes": 8318171112,
+          "max_mlx_peak_bytes": 9977789448
+        }
+      }
+    },
+    {
+      "benchmark": "ruler",
+      "task": "niah_multivalue",
+      "context_length": 16384,
+      "n": 44,
+      "n_ok": 44,
+      "n_failed": 0,
+      "n_oom": 0,
+      "mean_score": 69.31818181818181,
+      "mean_n_input_tokens": 16097.022727272728,
+      "mean_n_context_tokens": 16055.65909090909,
+      "mean_n_generated_tokens": 30.045454545454547,
+      "mean_cache_bytes_estimated": 517029552,
+      "mean_cache_bytes_estimated_final": 522623454.54545456,
+      "cache_bytes_labels": [
+        "measured_cache_buffers"
+      ],
+      "mean_effective_bits": 3.4941769643321794,
+      "metric": "RULER string match (0-100)",
+      "perplexity": null,
+      "median_prefill_context_s": 9.76556718750362,
+      "median_convert_s": 0.11937360400042962,
+      "median_question_prefill_s": 0.2092702920017473,
+      "mean_cache_bytes_measured": 517029552,
+      "max_mlx_peak_bytes": 11591629832,
+      "mean_cache_saving_fraction": 0.7836932786398969,
+      "workloads": [
+        "quality"
+      ],
+      "memory_checkpoints": {
+        "before_ingestion": {
+          "n": 44,
+          "mean_cache_tokens": 0,
+          "mean_cache_bytes": 0,
+          "mean_mlx_active_bytes": 8044936200,
+          "max_mlx_peak_bytes": 0
+        },
+        "after_ingestion": {
+          "n": 44,
+          "mean_cache_tokens": 16055.65909090909,
+          "mean_cache_bytes": 2390181329.4545455,
+          "mean_mlx_active_bytes": 10435117529.454546,
+          "max_mlx_peak_bytes": 11061115944
+        },
+        "after_conversion": {
+          "n": 44,
+          "mean_cache_tokens": 16055.65909090909,
+          "mean_cache_bytes": 517029552,
+          "mean_mlx_active_bytes": 8566410620.363636,
+          "max_mlx_peak_bytes": 11591629832
+        },
+        "after_question": {
+          "n": 44,
+          "mean_cache_tokens": 16097.022727272728,
+          "mean_cache_bytes": 520269813.8181818,
+          "mean_mlx_active_bytes": 8570158338.909091,
+          "max_mlx_peak_bytes": 11591629832
+        },
+        "answer_processed_1": {
+          "n": 44,
+          "mean_cache_tokens": 16098.022727272728,
+          "mean_cache_bytes": 520348149.8181818,
+          "mean_mlx_active_bytes": 8570187944,
+          "max_mlx_peak_bytes": 11591629832
+        },
+        "answer_processed_16": {
+          "n": 44,
+          "mean_cache_tokens": 16113.022727272728,
+          "mean_cache_bytes": 521523189.8181818,
+          "mean_mlx_active_bytes": 8571562281.454545,
+          "max_mlx_peak_bytes": 11591629832
+        },
+        "after_generation": {
+          "n": 44,
+          "mean_cache_tokens": 16127.068181818182,
+          "mean_cache_bytes": 522623454.54545456,
+          "mean_mlx_active_bytes": 8572718344.727273,
+          "max_mlx_peak_bytes": 11591629832
+        },
+        "answer_processed_32": {
+          "n": 11,
+          "mean_cache_tokens": 16167.545454545454,
+          "mean_cache_bytes": 523998301.09090906,
+          "mean_mlx_active_bytes": 8574027513.454545,
+          "max_mlx_peak_bytes": 11591629832
+        },
+        "answer_processed_64": {
+          "n": 1,
+          "mean_cache_tokens": 15771,
+          "mean_cache_bytes": 512650368,
+          "mean_mlx_active_bytes": 8562930120,
+          "max_mlx_peak_bytes": 11466439688
+        }
+      }
+    },
+    {
+      "benchmark": "ruler",
+      "task": "qa_1",
+      "context_length": 4096,
+      "n": 40,
+      "n_ok": 40,
+      "n_failed": 0,
+      "n_oom": 0,
+      "mean_score": 80.0,
+      "mean_n_input_tokens": 3531.8,
+      "mean_n_context_tokens": 3485.775,
+      "mean_n_generated_tokens": 10.375,
+      "mean_cache_bytes_estimated": 112245897.6,
+      "mean_cache_bytes_estimated_final": 116664048,
+      "cache_bytes_labels": [
+        "measured_cache_buffers"
+      ],
+      "mean_effective_bits": 3.494042896383876,
+      "metric": "RULER string match (0-100)",
+      "perplexity": null,
+      "median_prefill_context_s": 1.56023270800506,
+      "median_convert_s": 0.03141904150106711,
+      "median_question_prefill_s": 0.10905289599759271,
+      "mean_cache_bytes_measured": 112245897.6,
+      "max_mlx_peak_bytes": 9386179112,
+      "mean_cache_saving_fraction": 0.7891828042604191,
+      "workloads": [
+        "quality"
+      ],
+      "memory_checkpoints": {
+        "before_ingestion": {
+          "n": 40,
+          "mean_cache_tokens": 0,
+          "mean_cache_bytes": 0,
+          "mean_mlx_active_bytes": 8044936200,
+          "max_mlx_peak_bytes": 0
+        },
+        "after_ingestion": {
+          "n": 40,
+          "mean_cache_tokens": 3485.775,
+          "mean_cache_bytes": 532257177.6,
+          "mean_mlx_active_bytes": 8577193377.6,
+          "max_mlx_peak_bytes": 9386179112
+        },
+        "after_conversion": {
+          "n": 40,
+          "mean_cache_tokens": 3485.775,
+          "mean_cache_bytes": 112245897.6,
+          "mean_mlx_active_bytes": 8161116150.3,
+          "max_mlx_peak_bytes": 9386179112
+        },
+        "after_question": {
+          "n": 40,
+          "mean_cache_tokens": 3531.8,
+          "mean_cache_bytes": 115851312,
+          "mean_mlx_active_bytes": 8165153893.725,
+          "max_mlx_peak_bytes": 9386179112
+        },
+        "answer_processed_1": {
+          "n": 40,
+          "mean_cache_tokens": 3532.8,
+          "mean_cache_bytes": 115929648,
+          "mean_mlx_active_bytes": 8165278719.875,
+          "max_mlx_peak_bytes": 9386179112
+        },
+        "after_generation": {
+          "n": 40,
+          "mean_cache_tokens": 3542.175,
+          "mean_cache_bytes": 116664048,
+          "mean_mlx_active_bytes": 8166309106.45,
+          "max_mlx_peak_bytes": 9386179112
+        },
+        "answer_processed_16": {
+          "n": 7,
+          "mean_cache_tokens": 3752,
+          "mean_cache_bytes": 123684891.42857143,
+          "mean_mlx_active_bytes": 8173402295.857142,
+          "max_mlx_peak_bytes": 9372514708
+        },
+        "answer_processed_32": {
+          "n": 4,
+          "mean_cache_tokens": 3965.75,
+          "mean_cache_bytes": 131274720,
+          "mean_mlx_active_bytes": 8181676761,
+          "max_mlx_peak_bytes": 9372514708
+        }
+      }
+    },
+    {
+      "benchmark": "ruler",
+      "task": "qa_1",
+      "context_length": 8192,
+      "n": 40,
+      "n_ok": 40,
+      "n_failed": 0,
+      "n_oom": 0,
+      "mean_score": 37.5,
+      "mean_n_input_tokens": 7504.1,
+      "mean_n_context_tokens": 7458.075,
+      "mean_n_generated_tokens": 12.775,
+      "mean_cache_bytes_estimated": 240175281.6,
+      "mean_cache_bytes_estimated_final": 244781438.4,
+      "cache_bytes_labels": [
+        "measured_cache_buffers"
+      ],
+      "mean_effective_bits": 3.494288332361091,
+      "metric": "RULER string match (0-100)",
+      "perplexity": null,
+      "median_prefill_context_s": 3.6442320210044272,
+      "median_convert_s": 0.058918208502291236,
+      "median_question_prefill_s": 0.13926772900595097,
+      "mean_cache_bytes_measured": 240175281.6,
+      "max_mlx_peak_bytes": 9983261704,
+      "mean_cache_saving_fraction": 0.7854598496896951,
+      "workloads": [
+        "quality"
+      ],
+      "memory_checkpoints": {
+        "before_ingestion": {
+          "n": 40,
+          "mean_cache_tokens": 0,
+          "mean_cache_bytes": 0,
+          "mean_mlx_active_bytes": 8044936200,
+          "max_mlx_peak_bytes": 0
+        },
+        "after_ingestion": {
+          "n": 40,
+          "mean_cache_tokens": 7458.075,
+          "mean_cache_bytes": 1119250022.4,
+          "mean_mlx_active_bytes": 9164186222.4,
+          "max_mlx_peak_bytes": 9912056872
+        },
+        "after_conversion": {
+          "n": 40,
+          "mean_cache_tokens": 7458.075,
+          "mean_cache_bytes": 240175281.6,
+          "mean_mlx_active_bytes": 8289477230.4,
+          "max_mlx_peak_bytes": 9983261704
+        },
+        "after_question": {
+          "n": 40,
+          "mean_cache_tokens": 7504.1,
+          "mean_cache_bytes": 243780696,
+          "mean_mlx_active_bytes": 8293519303.35,
+          "max_mlx_peak_bytes": 9983261704
+        },
+        "answer_processed_1": {
+          "n": 40,
+          "mean_cache_tokens": 7505.1,
+          "mean_cache_bytes": 243859032,
+          "mean_mlx_active_bytes": 8293640278.975,
+          "max_mlx_peak_bytes": 9983261704
+        },
+        "after_generation": {
+          "n": 40,
+          "mean_cache_tokens": 7516.875,
+          "mean_cache_bytes": 244781438.4,
+          "mean_mlx_active_bytes": 8294710251.175,
+          "max_mlx_peak_bytes": 9983261704
+        },
+        "answer_processed_16": {
+          "n": 9,
+          "mean_cache_tokens": 7691.888888888889,
+          "mean_cache_bytes": 250613056,
+          "mean_mlx_active_bytes": 8300672317.555555,
+          "max_mlx_peak_bytes": 9978772488
+        },
+        "answer_processed_32": {
+          "n": 3,
+          "mean_cache_tokens": 8075,
+          "mean_cache_bytes": 263609472,
+          "mean_mlx_active_bytes": 8313336168,
+          "max_mlx_peak_bytes": 9978772488
+        },
+        "answer_processed_64": {
+          "n": 1,
+          "mean_cache_tokens": 7928,
+          "mean_cache_bytes": 260316288,
+          "mean_mlx_active_bytes": 8310056392,
+          "max_mlx_peak_bytes": 9917791240
+        }
+      }
+    },
+    {
+      "benchmark": "ruler",
+      "task": "qa_1",
+      "context_length": 16384,
+      "n": 40,
+      "n_ok": 40,
+      "n_failed": 0,
+      "n_oom": 0,
+      "mean_score": 32.5,
+      "mean_n_input_tokens": 15489.35,
+      "mean_n_context_tokens": 15443.325,
+      "mean_n_generated_tokens": 26.7,
+      "mean_cache_bytes_estimated": 497325412.8,
+      "mean_cache_bytes_estimated_final": 503018481.6,
+      "cache_bytes_labels": [
+        "measured_cache_buffers"
+      ],
+      "mean_effective_bits": 3.494276675612345,
+      "metric": "RULER string match (0-100)",
+      "perplexity": null,
+      "median_prefill_context_s": 9.277013812505174,
+      "median_convert_s": 0.11616627049806993,
+      "median_question_prefill_s": 0.20810877049370902,
+      "mean_cache_bytes_measured": 497325412.8,
+      "max_mlx_peak_bytes": 11596315656,
+      "mean_cache_saving_fraction": 0.7834946897126163,
+      "workloads": [
+        "quality"
+      ],
+      "memory_checkpoints": {
+        "before_ingestion": {
+          "n": 40,
+          "mean_cache_tokens": 0,
+          "mean_cache_bytes": 0,
+          "mean_mlx_active_bytes": 8044936200,
+          "max_mlx_peak_bytes": 0
+        },
+        "after_ingestion": {
+          "n": 40,
+          "mean_cache_tokens": 15443.325,
+          "mean_cache_bytes": 2297010585.6,
+          "mean_mlx_active_bytes": 10341946785.6,
+          "max_mlx_peak_bytes": 11082726440
+        },
+        "after_conversion": {
+          "n": 40,
+          "mean_cache_tokens": 15443.325,
+          "mean_cache_bytes": 497325412.8,
+          "mean_mlx_active_bytes": 8546371796.8,
+          "max_mlx_peak_bytes": 11596315656
+        },
+        "after_question": {
+          "n": 40,
+          "mean_cache_tokens": 15489.35,
+          "mean_cache_bytes": 500930827.2,
+          "mean_mlx_active_bytes": 8550417296.875,
+          "max_mlx_peak_bytes": 11596315656
+        },
+        "answer_processed_1": {
+          "n": 40,
+          "mean_cache_tokens": 15490.35,
+          "mean_cache_bytes": 501009163.2,
+          "mean_mlx_active_bytes": 8550534872.55,
+          "max_mlx_peak_bytes": 11596315656
+        },
+        "after_generation": {
+          "n": 40,
+          "mean_cache_tokens": 15516,
+          "mean_cache_bytes": 503018481.6,
+          "mean_mlx_active_bytes": 8552695568.175,
+          "max_mlx_peak_bytes": 11596315656
+        },
+        "answer_processed_16": {
+          "n": 16,
+          "mean_cache_tokens": 15460.75,
+          "mean_cache_bytes": 500779836,
+          "mean_mlx_active_bytes": 8550096837.3125,
+          "max_mlx_peak_bytes": 11592940552
+        },
+        "answer_processed_32": {
+          "n": 9,
+          "mean_cache_tokens": 15486.222222222223,
+          "mean_cache_bytes": 502298048,
+          "mean_mlx_active_bytes": 8552015904.888889,
+          "max_mlx_peak_bytes": 11531500552
+        },
+        "answer_processed_64": {
+          "n": 6,
+          "mean_cache_tokens": 15531.333333333334,
+          "mean_cache_bytes": 505215648,
+          "mean_mlx_active_bytes": 8554753282.666667,
+          "max_mlx_peak_bytes": 11471125512
+        }
+      }
+    },
+    {
+      "benchmark": "ruler",
+      "task": "qa_2",
+      "context_length": 4096,
+      "n": 40,
+      "n_ok": 40,
+      "n_failed": 0,
+      "n_oom": 0,
+      "mean_score": 55.0,
+      "mean_n_input_tokens": 3404.025,
+      "mean_n_context_tokens": 3347.75,
+      "mean_n_generated_tokens": 6.85,
+      "mean_cache_bytes_estimated": 107807284.8,
+      "mean_cache_bytes_estimated_final": 112752244.8,
+      "cache_bytes_labels": [
+        "measured_cache_buffers"
+      ],
+      "mean_effective_bits": 3.494239515083486,
+      "metric": "RULER string match (0-100)",
+      "perplexity": null,
+      "median_prefill_context_s": 1.3864977920020465,
+      "median_convert_s": 0.028678978997049853,
+      "median_question_prefill_s": 0.1076056875026552,
+      "mean_cache_bytes_measured": 107807284.8,
+      "max_mlx_peak_bytes": 9378314708,
+      "mean_cache_saving_fraction": 0.7895817489335031,
+      "workloads": [
+        "quality"
+      ],
+      "memory_checkpoints": {
+        "before_ingestion": {
+          "n": 40,
+          "mean_cache_tokens": 0,
+          "mean_cache_bytes": 0,
+          "mean_mlx_active_bytes": 8044936200,
+          "max_mlx_peak_bytes": 0
+        },
+        "after_ingestion": {
+          "n": 40,
+          "mean_cache_tokens": 3347.75,
+          "mean_cache_bytes": 512439091.2,
+          "mean_mlx_active_bytes": 8557375291.2,
+          "max_mlx_peak_bytes": 9378314708
+        },
+        "after_conversion": {
+          "n": 40,
+          "mean_cache_tokens": 3347.75,
+          "mean_cache_bytes": 107807284.8,
+          "mean_mlx_active_bytes": 8156671381,
+          "max_mlx_peak_bytes": 9378314708
+        },
+        "after_question": {
+          "n": 40,
+          "mean_cache_tokens": 3404.025,
+          "mean_cache_bytes": 112215643.2,
+          "mean_mlx_active_bytes": 8161707015.4,
+          "max_mlx_peak_bytes": 9378314708
+        },
+        "answer_processed_1": {
+          "n": 40,
+          "mean_cache_tokens": 3405.025,
+          "mean_cache_bytes": 112293979.2,
+          "mean_mlx_active_bytes": 8161803971.8,
+          "max_mlx_peak_bytes": 9378314708
+        },
+        "after_generation": {
+          "n": 40,
+          "mean_cache_tokens": 3410.875,
+          "mean_cache_bytes": 112752244.8,
+          "mean_mlx_active_bytes": 8162284995.575,
+          "max_mlx_peak_bytes": 9378314708
+        },
+        "answer_processed_16": {
+          "n": 3,
+          "mean_cache_tokens": 3654.6666666666665,
+          "mean_cache_bytes": 120908352,
+          "mean_mlx_active_bytes": 8170839922.333333,
+          "max_mlx_peak_bytes": 9262249516
+        },
+        "answer_processed_32": {
+          "n": 1,
+          "mean_cache_tokens": 3800,
+          "mean_cache_bytes": 126498816,
+          "mean_mlx_active_bytes": 8177004975,
+          "max_mlx_peak_bytes": 9262249516
+        }
+      }
+    },
+    {
+      "benchmark": "ruler",
+      "task": "qa_2",
+      "context_length": 8192,
+      "n": 40,
+      "n_ok": 40,
+      "n_failed": 0,
+      "n_oom": 0,
+      "mean_score": 52.5,
+      "mean_n_input_tokens": 7422.175,
+      "mean_n_context_tokens": 7365.9,
+      "mean_n_generated_tokens": 6.35,
+      "mean_cache_bytes_estimated": 237205108.8,
+      "mean_cache_bytes_estimated_final": 242110900.8,
+      "cache_bytes_labels": [
+        "measured_cache_buffers"
+      ],
+      "mean_effective_bits": 3.494263529913313,
+      "metric": "RULER string match (0-100)",
+      "perplexity": null,
+      "median_prefill_context_s": 3.661575416510459,
+      "median_convert_s": 0.05815904199698707,
+      "median_question_prefill_s": 0.14271758300310466,
+      "mean_cache_bytes_measured": 237205108.8,
+      "max_mlx_peak_bytes": 9983753224,
+      "mean_cache_saving_fraction": 0.7849966058972585,
+      "workloads": [
+        "quality"
+      ],
+      "memory_checkpoints": {
+        "before_ingestion": {
+          "n": 40,
+          "mean_cache_tokens": 0,
+          "mean_cache_bytes": 0,
+          "mean_mlx_active_bytes": 8044936200,
+          "max_mlx_peak_bytes": 0
+        },
+        "after_ingestion": {
+          "n": 40,
+          "mean_cache_tokens": 7365.9,
+          "mean_cache_bytes": 1103206809.6,
+          "mean_mlx_active_bytes": 9148143009.6,
+          "max_mlx_peak_bytes": 9915218984
+        },
+        "after_conversion": {
+          "n": 40,
+          "mean_cache_tokens": 7365.9,
+          "mean_cache_bytes": 237205108.8,
+          "mean_mlx_active_bytes": 8286446102.4,
+          "max_mlx_peak_bytes": 9983753224
+        },
+        "after_question": {
+          "n": 40,
+          "mean_cache_tokens": 7422.175,
+          "mean_cache_bytes": 241613467.2,
+          "mean_mlx_active_bytes": 8291485184.8,
+          "max_mlx_peak_bytes": 9983753224
+        },
+        "answer_processed_1": {
+          "n": 40,
+          "mean_cache_tokens": 7423.175,
+          "mean_cache_bytes": 241691803.2,
+          "mean_mlx_active_bytes": 8291575369.65,
+          "max_mlx_peak_bytes": 9983753224
+        },
+        "after_generation": {
+          "n": 40,
+          "mean_cache_tokens": 7428.525,
+          "mean_cache_bytes": 242110900.8,
+          "mean_mlx_active_bytes": 8291955357.125,
+          "max_mlx_peak_bytes": 9983753224
+        },
+        "answer_processed_16": {
+          "n": 3,
+          "mean_cache_tokens": 7555.333333333333,
+          "mean_cache_bytes": 246574656,
+          "mean_mlx_active_bytes": 8297561335,
+          "max_mlx_peak_bytes": 9973857288
+        },
+        "answer_processed_32": {
+          "n": 1,
+          "mean_cache_tokens": 8121,
+          "mean_cache_bytes": 265833792,
+          "mean_mlx_active_bytes": 8315754680,
+          "max_mlx_peak_bytes": 9973857288
+        }
+      }
+    },
+    {
+      "benchmark": "ruler",
+      "task": "qa_2",
+      "context_length": 16384,
+      "n": 40,
+      "n_ok": 40,
+      "n_failed": 0,
+      "n_oom": 0,
+      "mean_score": 42.5,
+      "mean_n_input_tokens": 15522.475,
+      "mean_n_context_tokens": 15466.2,
+      "mean_n_generated_tokens": 10.825,
+      "mean_cache_bytes_estimated": 498059179.2,
+      "mean_cache_bytes_estimated_final": 503315524.8,
+      "cache_bytes_labels": [
+        "measured_cache_buffers"
+      ],
+      "mean_effective_bits": 3.49425825363659,
+      "metric": "RULER string match (0-100)",
+      "perplexity": null,
+      "median_prefill_context_s": 9.78057881249697,
+      "median_convert_s": 0.12186433349415893,
+      "median_question_prefill_s": 0.2241668330025277,
+      "mean_cache_bytes_measured": 498059179.2,
+      "max_mlx_peak_bytes": 11592285192,
+      "mean_cache_saving_fraction": 0.7833468487583451,
+      "workloads": [
+        "quality"
+      ],
+      "memory_checkpoints": {
+        "before_ingestion": {
+          "n": 40,
+          "mean_cache_tokens": 0,
+          "mean_cache_bytes": 0,
+          "mean_mlx_active_bytes": 8044936200,
+          "max_mlx_peak_bytes": 0
+        },
+        "after_ingestion": {
+          "n": 40,
+          "mean_cache_tokens": 15466.2,
+          "mean_cache_bytes": 2298898022.4,
+          "mean_mlx_active_bytes": 10343834222.4,
+          "max_mlx_peak_bytes": 11069881384
+        },
+        "after_conversion": {
+          "n": 40,
+          "mean_cache_tokens": 15466.2,
+          "mean_cache_bytes": 498059179.2,
+          "mean_mlx_active_bytes": 8547050094.4,
+          "max_mlx_peak_bytes": 11592285192
+        },
+        "after_question": {
+          "n": 40,
+          "mean_cache_tokens": 15522.475,
+          "mean_cache_bytes": 502467537.6,
+          "mean_mlx_active_bytes": 8552090267.875,
+          "max_mlx_peak_bytes": 11592285192
+        },
+        "answer_processed_1": {
+          "n": 40,
+          "mean_cache_tokens": 15523.475,
+          "mean_cache_bytes": 502545873.6,
+          "mean_mlx_active_bytes": 8552179787.85,
+          "max_mlx_peak_bytes": 11592285192
+        },
+        "answer_processed_16": {
+          "n": 5,
+          "mean_cache_tokens": 15080.8,
+          "mean_cache_bytes": 489010406.4,
+          "mean_mlx_active_bytes": 8539024330.4,
+          "max_mlx_peak_bytes": 11541232648
+        },
+        "answer_processed_32": {
+          "n": 3,
+          "mean_cache_tokens": 15479.333333333334,
+          "mean_cache_bytes": 502549248,
+          "mean_mlx_active_bytes": 8553228088,
+          "max_mlx_peak_bytes": 11541232648
+        },
+        "after_generation": {
+          "n": 40,
+          "mean_cache_tokens": 15533.3,
+          "mean_cache_bytes": 503315524.8,
+          "mean_mlx_active_bytes": 8552852513.625,
+          "max_mlx_peak_bytes": 11592285192
+        },
+        "answer_processed_64": {
+          "n": 2,
+          "mean_cache_tokens": 16151,
+          "mean_cache_bytes": 525642048,
+          "mean_mlx_active_bytes": 8575930568,
+          "max_mlx_peak_bytes": 11541232648
+        }
+      }
+    },
+    {
+      "benchmark": "ruler",
+      "task": "vt",
+      "context_length": 4096,
+      "n": 38,
+      "n_ok": 38,
+      "n_failed": 0,
+      "n_oom": 0,
+      "mean_score": 89.47368421052632,
+      "mean_n_input_tokens": 4092.5263157894738,
+      "mean_n_context_tokens": 4027.5263157894738,
+      "mean_n_generated_tokens": 15.605263157894736,
+      "mean_cache_bytes_estimated": 129694721.68421052,
+      "mean_cache_bytes_estimated_final": 136009015.57894737,
+      "cache_bytes_labels": [
+        "measured_cache_buffers"
+      ],
+      "mean_effective_bits": 3.494149243515164,
+      "metric": "RULER string match (0-100)",
+      "perplexity": null,
+      "median_prefill_context_s": 1.839817354499246,
+      "median_convert_s": 0.03539681249822024,
+      "median_question_prefill_s": 0.11939235399768222,
+      "mean_cache_bytes_measured": 129694721.68421052,
+      "max_mlx_peak_bytes": 9274047276,
+      "mean_cache_saving_fraction": 0.78526644957693,
+      "workloads": [
+        "quality"
+      ],
+      "memory_checkpoints": {
+        "before_ingestion": {
+          "n": 38,
+          "mean_cache_tokens": 0,
+          "mean_cache_bytes": 0,
+          "mean_mlx_active_bytes": 8044936200,
+          "max_mlx_peak_bytes": 0
+        },
+        "after_ingestion": {
+          "n": 38,
+          "mean_cache_tokens": 4027.5263157894738,
+          "mean_cache_bytes": 603979776,
+          "mean_mlx_active_bytes": 8648915976,
+          "max_mlx_peak_bytes": 9274047276
+        },
+        "after_conversion": {
+          "n": 38,
+          "mean_cache_tokens": 4027.5263157894738,
+          "mean_cache_bytes": 129694721.68421052,
+          "mean_mlx_active_bytes": 8178802608.631579,
+          "max_mlx_peak_bytes": 9274047276
+        },
+        "after_question": {
+          "n": 38,
+          "mean_cache_tokens": 4092.5263157894738,
+          "mean_cache_bytes": 134786561.68421054,
+          "mean_mlx_active_bytes": 8185012464.631579,
+          "max_mlx_peak_bytes": 9274047276
+        },
+        "answer_processed_1": {
+          "n": 38,
+          "mean_cache_tokens": 4093.5263157894738,
+          "mean_cache_bytes": 134864897.68421054,
+          "mean_mlx_active_bytes": 8185048031.789474,
+          "max_mlx_peak_bytes": 9274047276
+        },
+        "after_generation": {
+          "n": 38,
+          "mean_cache_tokens": 4108.131578947368,
+          "mean_cache_bytes": 136009015.57894737,
+          "mean_mlx_active_bytes": 8185805395.157895,
+          "max_mlx_peak_bytes": 9274047276
+        },
+        "answer_processed_16": {
+          "n": 20,
+          "mean_cache_tokens": 4110.25,
+          "mean_cache_bytes": 136096560,
+          "mean_mlx_active_bytes": 8186414730.6,
+          "max_mlx_peak_bytes": 9274047276
+        }
+      }
+    },
+    {
+      "benchmark": "ruler",
+      "task": "vt",
+      "context_length": 8192,
+      "n": 39,
+      "n_ok": 39,
+      "n_failed": 0,
+      "n_oom": 0,
+      "mean_score": 84.1025641025641,
+      "mean_n_input_tokens": 8196.615384615385,
+      "mean_n_context_tokens": 8131.615384615385,
+      "mean_n_generated_tokens": 20.974358974358974,
+      "mean_cache_bytes_estimated": 261861312,
+      "mean_cache_bytes_estimated_final": 268594190.7692308,
+      "cache_bytes_labels": [
+        "measured_cache_buffers"
+      ],
+      "mean_effective_bits": 3.4942344725529013,
+      "metric": "RULER string match (0-100)",
+      "perplexity": null,
+      "median_prefill_context_s": 4.360790999999153,
+      "median_convert_s": 0.06659099999524187,
+      "median_question_prefill_s": 0.16900995800097007,
+      "mean_cache_bytes_measured": 261861312,
+      "max_mlx_peak_bytes": 9983753224,
+      "mean_cache_saving_fraction": 0.783220132191976,
+      "workloads": [
+        "quality"
+      ],
+      "memory_checkpoints": {
+        "before_ingestion": {
+          "n": 39,
+          "mean_cache_tokens": 0,
+          "mean_cache_bytes": 0,
+          "mean_mlx_active_bytes": 8044936200,
+          "max_mlx_peak_bytes": 0
+        },
+        "after_ingestion": {
+          "n": 39,
+          "mean_cache_tokens": 8131.615384615385,
+          "mean_cache_bytes": 1207959552,
+          "mean_mlx_active_bytes": 9252895752,
+          "max_mlx_peak_bytes": 9915399208
+        },
+        "after_conversion": {
+          "n": 39,
+          "mean_cache_tokens": 8131.615384615385,
+          "mean_cache_bytes": 261861312,
+          "mean_mlx_active_bytes": 8311536648,
+          "max_mlx_peak_bytes": 9983753224
+        },
+        "after_question": {
+          "n": 39,
+          "mean_cache_tokens": 8196.615384615385,
+          "mean_cache_bytes": 266953152,
+          "mean_mlx_active_bytes": 8318219624,
+          "max_mlx_peak_bytes": 9983753224
+        },
+        "answer_processed_1": {
+          "n": 39,
+          "mean_cache_tokens": 8197.615384615385,
+          "mean_cache_bytes": 267031488,
+          "mean_mlx_active_bytes": 8318249173.128205,
+          "max_mlx_peak_bytes": 9983753224
+        },
+        "after_generation": {
+          "n": 39,
+          "mean_cache_tokens": 8217.564102564103,
+          "mean_cache_bytes": 268594190.7692308,
+          "mean_mlx_active_bytes": 8319191377.846154,
+          "max_mlx_peak_bytes": 9983753224
+        },
+        "answer_processed_16": {
+          "n": 23,
+          "mean_cache_tokens": 8213.217391304348,
+          "mean_cache_bytes": 268225318.95652175,
+          "mean_mlx_active_bytes": 8319154314.782609,
+          "max_mlx_peak_bytes": 9983753224
+        },
+        "answer_processed_32": {
+          "n": 2,
+          "mean_cache_tokens": 8229,
+          "mean_cache_bytes": 269465184,
+          "mean_mlx_active_bytes": 8320797400,
+          "max_mlx_peak_bytes": 9983261704
+        },
+        "answer_processed_64": {
+          "n": 2,
+          "mean_cache_tokens": 8261,
+          "mean_cache_bytes": 271971936,
+          "mean_mlx_active_bytes": 8322942408,
+          "max_mlx_peak_bytes": 9983261704
+        }
+      }
+    },
+    {
+      "benchmark": "ruler",
+      "task": "vt",
+      "context_length": 16384,
+      "n": 43,
+      "n_ok": 43,
+      "n_failed": 0,
+      "n_oom": 0,
+      "mean_score": 84.18604651162791,
+      "mean_n_input_tokens": 16380.53488372093,
+      "mean_n_context_tokens": 16315.53488372093,
+      "mean_n_generated_tokens": 15.627906976744185,
+      "mean_cache_bytes_estimated": 525405204.8372093,
+      "mean_cache_bytes_estimated_final": 531721272.55813956,
+      "cache_bytes_labels": [
+        "measured_cache_buffers"
+      ],
+      "mean_effective_bits": 3.4942227631469653,
+      "metric": "RULER string match (0-100)",
+      "perplexity": null,
+      "median_prefill_context_s": 10.802252374996897,
+      "median_convert_s": 0.13081354099995224,
+      "median_question_prefill_s": 0.2449521249945974,
+      "mean_cache_bytes_measured": 525405204.8372093,
+      "max_mlx_peak_bytes": 11596315656,
+      "mean_cache_saving_fraction": 0.7825236764065054,
+      "workloads": [
+        "quality"
+      ],
+      "memory_checkpoints": {
+        "before_ingestion": {
+          "n": 43,
+          "mean_cache_tokens": 0,
+          "mean_cache_bytes": 0,
+          "mean_mlx_active_bytes": 8044936200,
+          "max_mlx_peak_bytes": 0
+        },
+        "after_ingestion": {
+          "n": 43,
+          "mean_cache_tokens": 16315.53488372093,
+          "mean_cache_bytes": 2415919104,
+          "mean_mlx_active_bytes": 10460855304,
+          "max_mlx_peak_bytes": 11077975080
+        },
+        "after_conversion": {
+          "n": 43,
+          "mean_cache_tokens": 16315.53488372093,
+          "mean_cache_bytes": 525405204.8372093,
+          "mean_mlx_active_bytes": 8575204360,
+          "max_mlx_peak_bytes": 11596315656
+        },
+        "after_question": {
+          "n": 43,
+          "mean_cache_tokens": 16380.53488372093,
+          "mean_cache_bytes": 530497044.8372093,
+          "mean_mlx_active_bytes": 8581408168,
+          "max_mlx_peak_bytes": 11596315656
+        },
+        "answer_processed_1": {
+          "n": 43,
+          "mean_cache_tokens": 16381.53488372093,
+          "mean_cache_bytes": 530575380.8372093,
+          "mean_mlx_active_bytes": 8581438065.674418,
+          "max_mlx_peak_bytes": 11596315656
+        },
+        "after_generation": {
+          "n": 43,
+          "mean_cache_tokens": 16396.162790697676,
+          "mean_cache_bytes": 531721272.55813956,
+          "mean_mlx_active_bytes": 8582256723.906977,
+          "max_mlx_peak_bytes": 11596315656
+        },
+        "answer_processed_16": {
+          "n": 24,
+          "mean_cache_tokens": 16398.125,
+          "mean_cache_bytes": 531802920,
+          "mean_mlx_active_bytes": 8582824408,
+          "max_mlx_peak_bytes": 11596315656
+        }
+      }
+    }
+  ]
+}
