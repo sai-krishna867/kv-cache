@@ -23,7 +23,14 @@ def fake_quantize(x: mx.array, bits: int | str, group_size: int) -> mx.array:
     if bits == "bf16":
         return x
     wq, scales, biases = mx.quantize(x, group_size=group_size, bits=bits)
-    return mx.dequantize(wq, scales, biases, group_size=group_size, bits=bits)
+    # Dequantize in float32 and round to the input dtype once. MLX's CPU and CUDA kernels
+    # compute q * scale + bias in BF16, rounding after the multiply and again after the add;
+    # at 8 bits that adds up to about one quantization step and fails verify_fake_quantized.
+    # Metal rounds once, so this keeps every backend on the Metal numerics.
+    out = mx.dequantize(
+        wq, scales.astype(mx.float32), biases.astype(mx.float32), group_size=group_size, bits=bits
+    )
+    return out.astype(x.dtype)
 
 
 def bytes_per_token(arch: Arch, key_bits: int | str, value_bits: int | str, group_size: int) -> int:
