@@ -1,0 +1,1 @@
+END=1796845066; while [ $(date +%s) -lt $END ]; do sleep 10; done; touch /workspace/out/STOPPED_AT_DEADLINE; pkill -f "start[.]sh"; pkill -f "worker[.]sh"; pkill -f "bin/[k]vstudy"; sleep 5; bash /workspace/pack2.sh

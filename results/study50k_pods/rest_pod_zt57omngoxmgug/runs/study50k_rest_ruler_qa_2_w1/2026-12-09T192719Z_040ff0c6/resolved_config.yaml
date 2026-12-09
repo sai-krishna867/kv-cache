@@ -1,0 +1,103 @@
+schema_version: 1
+name: study50k_rest_ruler_qa_2_w1
+model:
+  backend: mlx
+  id: Qwen/Qwen3-4B
+  revision: 1cfa9a7208912126459214e8b04321603b3df60c
+  weight_dtype: bfloat16
+execution:
+  mode: quality_simulated
+  seed: 42
+  systems: null
+protocol:
+  prefill_dtype: bfloat16
+  conversion_point: after_context_before_question
+  key_position: post_rope
+  protected_window:
+    tokens: 512
+    precision_bits: 8
+    overflow: demote_oldest
+benchmarks:
+- name: ruler
+  split_manifest: data/manifests/study50k/rest/ruler_qa_2_w1.jsonl
+  tasks:
+  - qa_2
+  context_lengths:
+  - 4096
+  - 8192
+  - 16384
+  max_new_tokens: 128
+  max_examples_per_cell: null
+methods:
+- id: B0
+  kind: identity
+- id: U8
+  kind: uniform
+  key_bits: 8
+  value_bits: 8
+  group_size: 64
+  axis: per_token
+- id: U4
+  kind: uniform
+  key_bits: 4
+  value_bits: 4
+  group_size: 64
+  axis: per_token
+- id: U3
+  kind: uniform
+  key_bits: 3
+  value_bits: 3
+  group_size: 64
+  axis: per_token
+- id: U2g32
+  kind: uniform
+  key_bits: 2
+  value_bits: 2
+  group_size: 32
+  axis: per_token
+- id: Q82
+  kind: selective
+  selector: quantization_residual
+  high_bits: 8
+  low_bits: 2
+  high_fraction: 0.164
+  target_effective_bits: null
+  group_size: 64
+  axis: per_token
+  seed: null
+  sink_tokens: null
+- id: R82
+  kind: selective
+  selector: random
+  high_bits: 8
+  low_bits: 2
+  high_fraction: 0.164
+  target_effective_bits: null
+  group_size: 64
+  axis: per_token
+  seed: 0
+  sink_tokens: null
+- id: S82
+  kind: selective
+  selector: sinks_recency
+  high_bits: 8
+  low_bits: 2
+  high_fraction: 0.164
+  target_effective_bits: null
+  group_size: 64
+  axis: per_token
+  seed: null
+  sink_tokens: 4
+- id: Q82b3
+  kind: selective
+  selector: quantization_residual
+  high_bits: 8
+  low_bits: 2
+  high_fraction: 0.082
+  target_effective_bits: null
+  group_size: 64
+  axis: per_token
+  seed: null
+  sink_tokens: null
+output:
+  root: results
