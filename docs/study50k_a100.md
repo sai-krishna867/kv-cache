@@ -34,8 +34,8 @@ produced by the repo's own analysis (`summarize_run`, `compare_declared`) on the
   Python 3.12.3, mlx 0.32.4 with the CUDA 12 backend (`mlx[cuda12]`), mlx-lm 0.32.2, transformers 5.22.2.
   Full `pip freeze`, `nvidia-smi -q`, OS and model file list per pod: `results/study50k_pods/*/env.txt`.
 - Two copies of the runner per GPU (≈1.75× one copy's throughput; GPU at 94–100%, ~30 GB of 80 GB used).
-- Session 1, 16:55–17:58Z: 3 pods, 6 shards, 18,405 runs, stopped early to stay in budget.
-- Session 2, 18:11–20:01Z: 3 pods, the 3,519 cases not yet run by all 9 methods (`scripts/study50k/make_rest_50k.py`), 31,671 runs.
+- Session 1 (started 16:55Z, about 64 min billed per pod): 3 pods, 6 shards, 18,405 runs, stopped early to stay in budget.
+- Session 2 (started 18:11Z, about 84 min billed per pod): 3 pods, the 3,519 cases not yet run by all 9 methods (`scripts/study50k/make_rest_50k.py`), 31,671 runs.
 - Mean timed seconds per run as logged (prefill + conversion + decode, with 2 copies sharing a GPU;
   the repo labels these "quality_simulated wall-clock; not a systems measurement"):
 
@@ -46,8 +46,8 @@ produced by the repo's own analysis (`summarize_run`, `compare_declared`) on the
 | PG-19 | 0.54 | 0.96 | 2.26 |
 
 - Aggregate throughput: about 1.4–2.3 runs/s per A100 depending on the mix (RULER 16K slowest).
-- Cost: $18.46 of Runpod credit for the whole effort (balance $19.84 → $1.38), including about $1 of timing tests.
-- Stability: 9 segmentation faults inside MLX-CUDA across ~2.7 GPU-hours. Each was recovered with the repo's
+- Cost: Runpod pod billing shows $16.23 for the 6 study pods ($7.01 session 1, $9.22 session 2) and $0.56 for 4 short test pods, $16.79 in total. The account balance fell $18.46 ($19.84 → $1.38); the $1.67 gap is not itemised in pod billing and was not traced.
+- Stability: 9 segmentation faults inside MLX-CUDA across 7.4 billed A100-hours (3 × 1.06 h + 3 × 1.40 h). Each was recovered with the repo's
   `kvstudy resume`, which reran only the in-flight run. No record has a non-ok status.
 
 ## 3. Results (test split, all lengths pooled unless stated)
