@@ -1,0 +1,4 @@
+data/
+.hfcache/
+__pycache__/
+.venv/
