@@ -1,0 +1,121 @@
+{
+  "run_id": "2026-12-09T184228Z_ab6ba92b",
+  "experiment": "study50k_rest_ruler_niah_multiquery_w1",
+  "started_utc": "2026-12-09T18:42:28.840474+00:00",
+  "schema_version": 1,
+  "config_hash": "59f32d55b70ba3ab00bf3c44ba586b2a2b3ab7f6af8878a70bedac92d6c6fd1e",
+  "code": {
+    "commit": "b154fa862d0b84b64fd15bc865d07fd78a8e7424",
+    "dirty": true
+  },
+  "code_fingerprint": {
+    "sha256": "caed0f85514b25c1b6ee16fe8511333f7927577b0b0cabef933396f54dace11e",
+    "files": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "backends/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "backends/mlx.py": "c4a3ac3d5dcbc7cafed1117d45accf92126ad62f1f7fcd87a6f8d469d963fab1",
+      "benchmarks/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "benchmarks/_vendor/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "benchmarks/_vendor/longbench_eval.py": "06a9351e9073ef3f95056c4185db91e437feb0e3660adbfab9494641b7c654c6",
+      "benchmarks/_vendor/ruler_eval.py": "1827f0eaf156c3123b884aab47a74c55beab689283a199718ba159ea2a994d67",
+      "benchmarks/base.py": "cd00f0965ac10d91497f26a4779ffc5a232aa4e8059e86f1c25be73f1c553b27",
+      "benchmarks/longbench.py": "b676c7878c09be44ef2b2868bab69db1d7970d5471d1168fd57a5e1e83cbf986",
+      "benchmarks/pg19.py": "278eb79399efb8b33db18b17ecfc4d7e5693c6f9f9ec7b9cbefb95f8c82f3a5f",
+      "benchmarks/ruler.py": "3f356d8f41c547469b9871d30772b4cd038c176a30734b6903c2e67740697474",
+      "config.py": "9466c45dada2ede03ab85a25f2b52e5c4cdaba9e0d1030dc43372f0776d3c14a",
+      "methods/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "methods/base.py": "e604a0a23dd280e0ccda4ea26fc432d7e86fdcb72f47a7ac0846f17862bb0e7b",
+      "methods/identity.py": "ed69c0c18d95650495bea15ddca489a80e8be719f0ec91c281a47d1f12e440f9",
+      "methods/layerwise.py": "10482fbe52287ebdf52eb79026287de4036f4d5560cb107211117fff9f6ae245",
+      "methods/packed.py": "c189f21437c2ebbf1778dcd8e8bf64bddc11341eddd0baa06134971d2a4d6fdc",
+      "methods/selective.py": "8e28d86a4e91153ba86e8091a38095dcfb9fc87c1fdd8cd790d9fdba05055f71",
+      "methods/selectors.py": "ef3f1f3a0ab3beab64ac53bce2466b7efcaaf2994e648e21284d55a5d24fcf6f",
+      "methods/uniform.py": "23ae09f5846f4264da9db5f3c45eb559e3e5259ab435e25ebd8665f68fb3926e",
+      "real_quality.py": "a1ebf0a37c9e771060962f871b4d2939d0afbf759d85dff6af7614367d8e834d",
+      "records.py": "cf3e1d94b466f907282d245e3ee64a47194d52b6da18990237fcf6f6656ab521",
+      "runner.py": "f761ff0b0a0908d0328bf2fd030360c238d1e1bdbfb683528dbf69b085f2555a"
+    }
+  },
+  "model": {
+    "id": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "tokenizer_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "tokenizer_files_sha256": {
+      "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "weight_dtype": "bfloat16",
+    "arch": {
+      "num_layers": 36,
+      "num_kv_heads": 8,
+      "head_dim": 128
+    }
+  },
+  "packages": {
+    "kvstudy": "0.1.0",
+    "mlx": "0.32.4",
+    "mlx-metal": null,
+    "mlx-lm": "0.32.2",
+    "transformers": "5.22.2",
+    "tokenizers": "0.23.3",
+    "huggingface-hub": "2.4.0",
+    "pydantic": "2.14.3",
+    "numpy": "2.5.4",
+    "pyyaml": "6.0.3"
+  },
+  "hardware": {
+    "cpu": null,
+    "memory_bytes": null,
+    "machine": "x86_64",
+    "os": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39",
+    "macos_version": null,
+    "python": "3.12.3"
+  },
+  "datasets": {
+    "ruler": {
+      "manifest": "data/manifests/study50k/rest/ruler_niah_multiquery_w1.jsonl",
+      "manifest_sha256": "de0e0433cef743aa0814aba5335ecb01d5d8dc780d0a90affb5c13452e26d774",
+      "splits": [
+        "dev",
+        "test"
+      ],
+      "n_examples": 120
+    }
+  },
+  "evaluators": {
+    "ruler": {
+      "evaluator": "NVIDIA/RULER scripts/eval (vendored)",
+      "revision": "db43f92ff634bbce1c33d1fb15858aec4bba509a",
+      "vendored_file_sha256": "1827f0eaf156c3123b884aab47a74c55beab689283a199718ba159ea2a994d67"
+    }
+  },
+  "execution": {
+    "mode": "quality_simulated",
+    "seed": 42
+  },
+  "protocol": {
+    "id": "post_prefill_conversion/v1",
+    "prefill_dtype": "bfloat16",
+    "conversion_point": "after_context_before_question",
+    "key_position": "post_rope",
+    "protected_window": {
+      "tokens": 512,
+      "precision_bits": 8,
+      "overflow": "demote_oldest"
+    }
+  },
+  "system_prompt": "You are a precise assistant. Answer using only the provided context. If the answer is a short fact, reply with the fact only, without explanation.",
+  "methods": {
+    "B0": "methods/B0/results.jsonl",
+    "U8": "methods/U8/results.jsonl",
+    "U4": "methods/U4/results.jsonl",
+    "U3": "methods/U3/results.jsonl",
+    "U2g32": "methods/U2g32/results.jsonl",
+    "Q82": "methods/Q82/results.jsonl",
+    "R82": "methods/R82/results.jsonl",
+    "S82": "methods/S82/results.jsonl",
+    "Q82b3": "methods/Q82b3/results.jsonl"
+  }
+}

@@ -1,0 +1,220 @@
+START study50k_s6of6 2026-12-09T16:59:01Z 1796835541
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RUN EXIT 1 1796835542
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 1 EXIT 1 1796835544
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 2 EXIT 1 1796835545
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 3 EXIT 1 1796835546
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 4 EXIT 1 1796835547
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 5 EXIT 1 1796835549
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 6 EXIT 1 1796835550
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 7 EXIT 1 1796835552
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 8 EXIT 1 1796835553
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 9 EXIT 1 1796835554
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 10 EXIT 1 1796835556
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 11 EXIT 1 1796835557
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 12 EXIT 1 1796835558
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 13 EXIT 1 1796835559
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 14 EXIT 1 1796835561
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 15 EXIT 1 1796835562
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 16 EXIT 1 1796835563
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 17 EXIT 1 1796835565
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 18 EXIT 1 1796835566
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 19 EXIT 1 1796835568
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 20 EXIT 1 1796835569
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 21 EXIT 1 1796835570
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 22 EXIT 1 1796835572
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 23 EXIT 1 1796835573
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 24 EXIT 1 1796835574
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 25 EXIT 1 1796835575
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 26 EXIT 1 1796835577
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 27 EXIT 1 1796835578
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 28 EXIT 1 1796835579
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 29 EXIT 1 1796835581
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 30 EXIT 1 1796835582
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 31 EXIT 1 1796835583
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 32 EXIT 1 1796835585
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 33 EXIT 1 1796835586
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 34 EXIT 1 1796835587
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 35 EXIT 1 1796835589
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 36 EXIT 1 1796835590
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 37 EXIT 1 1796835591
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 38 EXIT 1 1796835593
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 39 EXIT 1 1796835594
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 40 EXIT 1 1796835595
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 41 EXIT 1 1796835597
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096
+RESUME 42 EXIT 1 1796835598
+ruler: 750 examples x 9 methods = 6750 runs
+pg19: 46 examples x 9 methods = 414 runs
+total: 7164 runs
+ERROR: longbench: manifest data/manifests/study50k/longbench_s6of6.jsonl has no examples for: hotpotqa@4096

@@ -1,0 +1,51 @@
+unique ok (method,example) records: 50031  duplicates skipped: 45
+
+coverage per cell (runs / examples):
+  longbench 2wikimqa         16384:   486 runs,   54 examples
+  longbench 2wikimqa          4096:   189 runs,   21 examples
+  longbench 2wikimqa          8192:  1071 runs,  119 examples
+  longbench hotpotqa         16384:   963 runs,  107 examples
+  longbench hotpotqa          4096:    45 runs,    5 examples
+  longbench hotpotqa          8192:   189 runs,   21 examples
+  longbench multifieldqa_en  16384:   558 runs,   62 examples
+  longbench multifieldqa_en   4096:   351 runs,   39 examples
+  longbench multifieldqa_en   8192:   432 runs,   48 examples
+  longbench musique          16384:   360 runs,   40 examples
+  longbench narrativeqa      16384:   549 runs,   61 examples
+  longbench qasper           16384:   117 runs,   13 examples
+  longbench qasper            4096:   603 runs,   67 examples
+  longbench qasper            8192:  1053 runs,  117 examples
+  pg19      continuation     16384:   819 runs,   91 examples
+  pg19      continuation      4096:   891 runs,   99 examples
+  pg19      continuation      8192:   855 runs,   95 examples
+  ruler     niah_multiquery  16384:  2700 runs,  300 examples
+  ruler     niah_multiquery   4096:  2700 runs,  300 examples
+  ruler     niah_multiquery   8192:  2700 runs,  300 examples
+  ruler     niah_multivalue  16384:  2700 runs,  300 examples
+  ruler     niah_multivalue   4096:  2700 runs,  300 examples
+  ruler     niah_multivalue   8192:  2700 runs,  300 examples
+  ruler     qa_1             16384:  2700 runs,  300 examples
+  ruler     qa_1              4096:  2700 runs,  300 examples
+  ruler     qa_1              8192:  2700 runs,  300 examples
+  ruler     qa_2             16384:  2700 runs,  300 examples
+  ruler     qa_2              4096:  2700 runs,  300 examples
+  ruler     qa_2              8192:  2700 runs,  300 examples
+  ruler     vt               16384:  2700 runs,  300 examples
+  ruler     vt                4096:  2700 runs,  300 examples
+  ruler     vt                8192:  2700 runs,  300 examples
+
+per benchmark: {'longbench': 6966, 'ruler': 40500, 'pg19': 2565}
+examples with all 9 methods: 5559 of 5559
+
+mean per-run timed seconds (prefill+convert+decode as logged, 2 copies/GPU sharing):
+  longbench 16384: 2.32 s  n=3033
+  longbench  4096: 0.94 s  n=1188
+  longbench  8192: 1.19 s  n=2745
+  pg19      16384: 2.26 s  n=819
+  pg19       4096: 0.54 s  n=891
+  pg19       8192: 0.96 s  n=855
+  ruler     16384: 3.18 s  n=13500
+  ruler      4096: 1.03 s  n=13500
+  ruler      8192: 1.61 s  n=13500
+
+segfault restarts (RESUME lines, excl. the empty-cell false start): 9

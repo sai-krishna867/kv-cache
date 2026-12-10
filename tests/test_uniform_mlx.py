@@ -88,6 +88,21 @@ def test_verification_accepts_real_conversion():
         verify_fake_quantized(x, fake_quantize(x, bits, 32), bits, 32)
 
 
+@pytest.mark.parametrize("device", ["cpu", "gpu"])
+def test_eight_bit_conversion_stays_within_bound_on_every_device(device):
+    # Offset data puts the group edge far from zero, where BF16 arithmetic in
+    # dequantize (CPU and CUDA kernels) pushed the error past two steps.
+    if device == "gpu" and not mx.is_available(mx.gpu):
+        pytest.skip("no GPU")
+    mx.random.seed(0)
+    x = (mx.random.normal((1, 8, 256, 128)) * 3 + 1).astype(mx.bfloat16)
+    with mx.stream(getattr(mx, device)):
+        y = fake_quantize(x, 8, 64)
+        mx.eval(y)
+    assert y.dtype == mx.bfloat16
+    verify_fake_quantized(x, y, 8, 64)
+
+
 def test_verification_rejects_unconverted_values():
     x = mx.random.normal((1, 2, 100, 64)).astype(mx.bfloat16)
     with pytest.raises(AssertionError, match="unchanged"):
