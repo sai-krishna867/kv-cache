@@ -1,6 +1,10 @@
 """Check that MLX and PyTorch fake quantize give the same numbers, and that the error stays within one step.
 
 python -m checks.rounding     (needs both mlx and torch installed)
+
+Run it with MLX on CPU. MLX's own CUDA quantize kernel differs from its CPU kernel on about 0.1-0.5% of
+values (one step apart; seen on an A40, 2026-12-10), so on NVIDIA this check reports CHECK even though
+the PyTorch code matches MLX on CPU exactly.
 """
 
 import mlx.core as mx

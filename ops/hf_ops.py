@@ -6,6 +6,7 @@ Cache layout in both: one (keys, values) pair per layer, each [1, kv_heads, toke
 import numpy as np
 import torch
 
+PACKED = "packed.hf_lib"  # where the real (packed) storage for this library lives
 QUERIES = {}  # layer -> last context queries [1, q_heads, W, head_dim], set by runners/hf_runner after prefill
 
 
@@ -46,14 +47,17 @@ def wrap_append(cache, i, hook):
 def fake_quantize(x, bits, group_size=64):
     """Round x to `bits` bits in groups of `group_size` along the last axis; same dtype back.
 
-    Same algorithm as MLX's mx.quantize (affine, from mlx/ops.cpp) followed by ops/mlx_ops.fake_quantize:
-    per group, the larger-magnitude end of [min, max] is the bias (code 0) and the step is nudged so
-    that bias / step is a whole number; step and bias are stored in x's dtype; then values are
-    rebuilt in float32 and rounded to x's dtype once.
+    Same algorithm as MLX's mx.quantize (affine, mlx/ops.cpp) then ops/mlx_ops.fake_quantize: per group,
+    the larger-magnitude end of [min, max] is the bias (code 0) and the step is nudged so bias / step
+    is whole; step and bias are kept in x's dtype; values are rebuilt in float32, rounded once.
     """
+    return rebuild(*quantize(x, bits, group_size), x.shape)
+
+
+def quantize(x, bits, group_size):
+    """Integer codes (0 .. 2**bits - 1) per number, plus step and bias per group in x's dtype."""
     n_bins = 2**bits - 1
-    shape = x.shape
-    w = x.float().reshape(*shape[:-1], shape[-1] // group_size, group_size)
+    w = x.float().reshape(*x.shape[:-1], x.shape[-1] // group_size, group_size)
     w_min, w_max = w.amin(-1, keepdim=True), w.amax(-1, keepdim=True)
     if bits == 1:
         scale, bias = (w_max - w_min).clamp_min(1e-7), w_min
@@ -65,9 +69,13 @@ def fake_quantize(x, bits, group_size=64):
         q0 = torch.round(edge / scale)
         scale = torch.where(q0 != 0, edge / q0, scale)
         bias = torch.where(q0 == 0, torch.zeros_like(edge), edge)
-    q = torch.round((w - bias) / scale).clamp(0, n_bins)
-    scale, bias = scale.to(x.dtype).float(), bias.to(x.dtype).float()  # stored in x's dtype, as MLX does
-    return (q * scale + bias).reshape(shape).to(x.dtype)
+    q = torch.round((w - bias) / scale).clamp(0, n_bins).to(torch.uint8)
+    return q, scale.to(x.dtype), bias.to(x.dtype)  # step and bias stored in x's dtype, as MLX does
+
+
+def rebuild(q, scale, bias, shape):
+    """Numbers back from codes, computed in float32 and rounded to the step's dtype once."""
+    return (q.float() * scale.float() + bias.float()).reshape(shape).to(scale.dtype)
 
 
 def where(mask, a, b):

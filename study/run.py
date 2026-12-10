@@ -12,7 +12,7 @@ import time
 from importlib import metadata
 
 from benchmarks.load import load
-from methods.all import METHODS
+from methods.all import METHODS, PACKED
 from runners.common import MODEL, REVISION, run_case
 
 
@@ -47,12 +47,12 @@ def main():
     p.add_argument("--tasks", nargs="*")
     p.add_argument("--lengths", nargs="*", type=int)
     p.add_argument("--per-cell", type=int)
-    p.add_argument("--methods", nargs="*", help="default: all of methods/all.py")
+    p.add_argument("--methods", nargs="*", help="default: METHODS in methods/all.py; PACKED ones by name")
     args = p.parse_args()
 
     backend = importlib.import_module(f"runners.{args.backend}_runner")
     bench = importlib.import_module(f"benchmarks.{args.bench}")
-    methods = {m: METHODS[m] for m in args.methods} if args.methods else METHODS
+    methods = {m: {**METHODS, **PACKED}[m] for m in args.methods} if args.methods else METHODS
     cases = load(args.cases, args.tasks, args.lengths, args.per_cell)
     done = finished(args.out)
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)

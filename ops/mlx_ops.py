@@ -6,6 +6,7 @@ Cache layout in both: one (keys, values) pair per layer, each [1, kv_heads, toke
 import mlx.core as mx
 import numpy as np
 
+PACKED = "packed.mlx_lib"  # where the real (packed) storage for this library lives
 QUERIES = {}  # layer -> last context queries [1, q_heads, W, head_dim], set by runners/mlx_runner after prefill
 
 

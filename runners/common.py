@@ -60,6 +60,7 @@ def run_case(backend, model, tokenizer, bench, case, methods):
             "example_id": case["example_id"], "source_id": case["source_id"], "benchmark": case["benchmark"],
             "task": case["task"], "split": case["split"], "length": case["metadata"]["context_length"],
             "method": name, "bits": getattr(convert, "bits", 16.0), "n_context": split, **out,
+            "stored_bytes": getattr(convert, "stored_bytes", None),  # packed methods only
             "seconds": {"prefill": prefill_s, "convert": convert_s, "answer": time.perf_counter() - t0},
         })
     return rows
